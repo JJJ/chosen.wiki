@@ -1,0 +1,57 @@
+# Browser support and troubleshooting
+
+Chosen’s original compatibility target includes Chrome, Firefox, Safari, and Internet Explorer 9. The maintained automated browser suite currently runs in Chrome with jQuery 4.0, 3.5, 1.12, and 1.7, plus Prototype 1.7. Mobile WebKit scenarios have separate coverage.
+
+This describes test coverage, not a promise that every historical browser receives equal maintenance.
+
+## Check support before initialization
+
+```js
+if ($.fn.chosen.browser_is_supported()) {
+  $(".chosen-select").chosen();
+}
+```
+
+## Chosen does not reflect new options
+
+Modify the existing native select and trigger `chosen:updated`:
+
+```js
+$("#country").append('<option value="new">New option</option>');
+$("#country").trigger("chosen:updated");
+```
+
+If application code replaces the entire `<select>` node, initialize Chosen on the new node.
+
+## Width is zero or incorrect
+
+A hidden select cannot be measured reliably. Initialize after it becomes measurable or pass a width:
+
+```js
+$(".chosen-select").chosen({ width: "100%" });
+```
+
+## Dropdown is clipped
+
+Check ancestors for `overflow: hidden`, `overflow: auto`, transforms, stacking contexts, and modal-specific layout rules. `z-index` cannot escape ancestor clipping.
+
+Chosen supports opening upward when there is not enough viewport room, but it does not move its dropdown to the document body.
+
+## Mobile behavior
+
+The maintained fork initializes on mobile browsers. When reporting a mobile bug, include:
+
+- Chosen version and adapter
+- jQuery or Prototype version
+- Device and OS version
+- Browser and version
+- A reduced page or repository
+- Exact tap, focus, keyboard, and scrolling steps
+
+## Search or focus changed after a library upgrade
+
+Reproduce with the same markup against the [current demo](https://jjj.github.io/chosen/). Check for application handlers that move focus during Chosen’s `change` event, stale copied markup, and CSS targeting old generated structure.
+
+## Report a bug
+
+[Open an issue](https://github.com/JJJ/chosen/issues/new) with a reduced reproduction. Screenshots help with layout problems; a short recording helps with focus, touch, or scrolling behavior.

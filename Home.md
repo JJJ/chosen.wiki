@@ -1,21 +1,41 @@
-Chosen is a maintained fork of the original [Harvest Chosen](https://github.com/harvesthq/chosen) select box library. It provides jQuery and Prototype adapters.
+# Chosen
+
+Chosen turns long native select boxes into searchable, keyboard-friendly controls. This repository is the maintained continuation of [Harvest Chosen](https://github.com/harvesthq/chosen), with jQuery and Prototype adapters and the original form-control contract intact.
+
+![A native select beside its enhanced Chosen control](images/chosen-overview-light.png)
 
 ## Start here
 
-- [jQuery demo and usage](https://jjj.github.io/chosen/)
-- [Prototype demo and usage](https://jjj.github.io/chosen/index.proto.html)
-- [Options, events, classes, and CSS styling](https://jjj.github.io/chosen/options.html)
-- [Downloads and release notes](https://github.com/JJJ/chosen/releases/latest)
-- [Changelog](https://github.com/JJJ/chosen/blob/master/CHANGELOG.md)
+| I want to… | Read… |
+| --- | --- |
+| Install Chosen or upgrade from Harvest Chosen | [Getting started](Getting-Started) |
+| Find an option, event, or update method | [Configuration and API](Configuration-and-API) |
+| Change colors, dimensions, or search highlighting | [Styling and themes](Styling-and-Themes) |
+| Understand focus, labels, and keyboard behavior | [Accessibility and keyboard](Accessibility-and-Keyboard) |
+| Diagnose browser, layout, or dynamic-update trouble | [Browser support and troubleshooting](Browser-Support-and-Troubleshooting) |
+| Build, test, or contribute to the fork | [Maintaining and contributing](Maintaining-and-Contributing) |
+
+## Try it
+
+- [jQuery demo](https://jjj.github.io/chosen/)
+- [Prototype demo](https://jjj.github.io/chosen/index.proto.html)
+- [Options and API reference](https://jjj.github.io/chosen/options.html)
+- [Latest release](https://github.com/JJJ/chosen/releases/latest)
 
 ## Install
 
-- npm: `npm install chosen-jjj`
-- Composer: `composer require jjj/chosen`
-- Download the full or compiled ZIP from the latest GitHub release.
+```sh
+npm install chosen-jjj
+```
 
-The compiled JavaScript, CSS, and SCSS files are in [`dist/`](https://github.com/JJJ/chosen/tree/master/dist). The original browser compatibility target includes Chrome, Firefox, Safari, and Internet Explorer 9. Automated browser suites currently run in Chrome with jQuery 4.0, 3.5, 1.12, and 1.7, plus Prototype 1.7.
+```sh
+composer require jjj/chosen
+```
 
-## Help and contributions
+The distributed JavaScript, CSS, and SCSS files live in [`dist/`](https://github.com/JJJ/chosen/tree/master/dist). See [Getting started](Getting-Started) for markup, initialization, and upgrade notes.
 
-The [options reference](https://jjj.github.io/chosen/options.html#styling) has a CSS example for changing the arrow and control height. For bugs or compatibility reports, [open an issue](https://github.com/JJJ/chosen/issues) with the Chosen version, adapter, library version, browser, and OS. Read the [contributing guide](https://github.com/JJJ/chosen/blob/master/contributing.md) before sending a pull request.
+## Project status
+
+Chosen is maintained here as a real fork. New work preserves the native `<select>` beneath the enhanced interface, keeps existing defaults stable, and supports both adapters unless a change is explicitly adapter-specific.
+
+See the [changelog](https://github.com/JJJ/chosen/blob/master/CHANGELOG.md) for release history and developer notes about markup changes.

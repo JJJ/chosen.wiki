@@ -1,0 +1,75 @@
+# Getting started
+
+## Install the package
+
+### npm
+
+```sh
+npm install chosen-jjj
+```
+
+Load jQuery before Chosen, then load the distributed stylesheet and adapter:
+
+```html
+<link rel="stylesheet" href="node_modules/chosen-jjj/dist/css/chosen.css">
+<script src="jquery.js"></script>
+<script src="node_modules/chosen-jjj/dist/js/chosen.jquery.js"></script>
+```
+
+### Composer
+
+```sh
+composer require jjj/chosen
+```
+
+### Download
+
+The [latest GitHub release](https://github.com/JJJ/chosen/releases/latest) includes source and compiled archives. Applications normally need one adapter and the compiled CSS from `dist/`.
+
+## Add a select
+
+```html
+<label for="project-members">Project members</label>
+<select id="project-members" class="chosen-select" multiple
+        data-placeholder="Choose project members">
+  <option>Ada Lovelace</option>
+  <option>Grace Hopper</option>
+  <option>Margaret Hamilton</option>
+</select>
+```
+
+Initialize it after the element and dependencies are available:
+
+```js
+$(".chosen-select").chosen();
+```
+
+Chosen keeps the original select in the document. Read and submit its value exactly as you would without Chosen.
+
+## Update options dynamically
+
+Change the native select first, then tell Chosen to rebuild:
+
+```js
+$("#project-members")
+  .append('<option value="new">New teammate</option>')
+  .trigger("chosen:updated");
+```
+
+## Destroy an instance
+
+```js
+$("#project-members").chosen("destroy");
+```
+
+## Upgrade from Harvest Chosen
+
+The maintained npm package is named `chosen-jjj`; it does not replace the abandoned `chosen-js` package in place.
+
+1. Replace the package dependency.
+2. Replace old asset paths with `chosen-jjj/dist/...` paths.
+3. Rebuild application assets.
+4. Review the [changelog](https://github.com/JJJ/chosen/blob/master/CHANGELOG.md), especially developer notes for markup changes.
+5. Test application CSS that targets Chosen’s generated structure.
+
+The default initialization and underlying select behavior remain compatible. New behaviors are generally opt-in.

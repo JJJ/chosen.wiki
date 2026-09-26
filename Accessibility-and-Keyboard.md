@@ -1,0 +1,51 @@
+# Accessibility and keyboard
+
+Chosen preserves the native select for form submission and exposes the enhanced control as a combobox and listbox. It copies accessible names, descriptions, and relevant ARIA attributes from the source select while managing live expansion and selection state itself.
+
+## Labels
+
+Use a normal label with a matching `for` and `id`:
+
+```html
+<label for="country">Country</label>
+<select id="country" class="chosen-select">
+  <!-- options -->
+</select>
+```
+
+Label clicks focus the generated control. The `open_on_label_click` option controls whether that focus also opens the dropdown.
+
+## Keyboard behavior
+
+| Key | Behavior |
+| --- | --- |
+| Tab / Shift+Tab | Move into or away from the control |
+| Enter | Open the dropdown or choose the highlighted result |
+| Escape | Close the dropdown without escaping to an ancestor control |
+| Up / Down | Move through available results |
+| Home / End | Move to the first or last available result when search is empty |
+| Page Up / Page Down | Move through longer result sets |
+| Backspace / Delete | Remove an eligible selected choice |
+| Command/Ctrl+A | Select all when bulk actions are enabled and search is empty |
+| Command/Ctrl+Shift+A | Deselect all when enabled and search is empty |
+
+When a search field contains text, editing keys keep their native text-field behavior.
+
+## Dynamic attributes
+
+After changing the source select’s label, ARIA attributes, `disabled`, or `readonly` state, trigger an update:
+
+```js
+$("#country").attr("aria-describedby", "country-help").trigger("chosen:updated");
+```
+
+## Readonly and disabled
+
+- `disabled` prevents interaction and disables the original form control.
+- `readonly` is a Chosen extension that prevents editing while keeping the source select enabled for form submission.
+
+Selected disabled options remain visible and cannot be removed through Chosen.
+
+## Testing guidance
+
+Test the source select’s submitted value, visible keyboard focus, screen-reader announcements, and application-specific validation. Automated accessibility checks are useful, but they do not replace keyboard and assistive-technology testing in the browsers your application supports.
