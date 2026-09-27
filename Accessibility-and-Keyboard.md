@@ -16,6 +16,8 @@ Use a normal label with a matching `for` and `id`:
 Label clicks focus the generated control. The `open_on_label_click` option controls whether that focus also opens the dropdown.
 By default, a label opens a multiple select and only focuses a single select.
 Dragging across label text selects the text without activating Chosen.
+Pointer clicks on the control's border count as clicks inside Chosen; they do
+not immediately dismiss a newly opened dropdown.
 Set the option explicitly to make them behave alike.
 
 ## Keyboard behavior
