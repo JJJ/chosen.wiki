@@ -1,1 +1,1 @@
-[Chosen](https://github.com/JJJ/chosen) · [Demo](https://jjj.github.io/chosen/) · [Options](https://jjj.github.io/chosen/options.html) · [Releases](https://github.com/JJJ/chosen/releases) · [MIT License](https://github.com/JJJ/chosen/blob/master/LICENSE.md)
+[Chosen](https://github.com/JJJ/chosen) · [jQuery demo](https://jjj.github.io/chosen/) · [React demo](https://jjj.github.io/chosen/react.html) · [Options](https://jjj.github.io/chosen/options.html) · [Releases](https://github.com/JJJ/chosen/releases) · [MIT License](https://github.com/JJJ/chosen/blob/master/LICENSE.md)

@@ -9,6 +9,7 @@ Chosen turns long native select boxes into searchable, keyboard-friendly control
 | I want to… | Read… |
 | --- | --- |
 | Install Chosen or upgrade from Harvest Chosen | [Getting started](Getting-Started) |
+| Use Chosen without jQuery in React | [React edition](React-Edition) |
 | Find an option, event, or update method | [Configuration and API](Configuration-and-API) |
 | Change colors, dimensions, or search highlighting | [Styling and themes](Styling-and-Themes) |
 | Understand focus, labels, and keyboard behavior | [Accessibility and keyboard](Accessibility-and-Keyboard) |
@@ -19,6 +20,7 @@ Chosen turns long native select boxes into searchable, keyboard-friendly control
 
 - [jQuery demo](https://jjj.github.io/chosen/)
 - [Prototype demo](https://jjj.github.io/chosen/index.proto.html)
+- [React demo](https://jjj.github.io/chosen/react.html)
 - [Options and API reference](https://jjj.github.io/chosen/options.html)
 - [Latest release](https://github.com/JJJ/chosen/releases/latest)
 
