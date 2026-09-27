@@ -88,7 +88,8 @@ With an empty search, Command/Ctrl+A selects all and Command/Ctrl+Shift+A desele
 Placeholder precedence is `data-placeholder`, native `placeholder`, the
 type-specific option, the shared `placeholder_text` option, then Chosen's
 default. A single select needs an empty first option for a placeholder and
-`allow_single_deselect`.
+`allow_single_deselect`. An explicitly empty placeholder is respected; it
+does not fall back to Chosen's default text.
 
 ### Summarizing selected choices
 
@@ -168,4 +169,8 @@ $(".chosen-select").trigger("chosen:open");
 $(".chosen-select").trigger("chosen:close");
 ```
 
-Use `chosen:activate` to focus the control and `chosen:updated` after changing options, attributes, disabled state, readonly state, or labels on the source select.
+Use `chosen:activate` to focus the control and `chosen:open` to open its
+dropdown, including when it is already focused. Use `chosen:updated` after
+changing options, attributes, disabled state, readonly state, or labels on the
+source select. A native form reset restores the original select value and
+refreshes Chosen's display without emitting a change event.

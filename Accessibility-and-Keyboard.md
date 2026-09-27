@@ -32,7 +32,9 @@ Set the option explicitly to make them behave alike.
 | Command/Ctrl+Shift+A | Deselect all when enabled and search is empty |
 
 When search is disabled on a single select, typing letters moves to a result
-with that prefix. With `multiselect_allow_tab_to_select: true`, Tab selects a
+with that prefix. When search is enabled, typing on a focused single select
+opens the dropdown and starts filtering immediately. With
+`multiselect_allow_tab_to_select: true`, Tab selects a
 highlighted multiple-select result. With `deselect_selected_results: true`,
 Enter on an enabled selected result removes it.
 

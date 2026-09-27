@@ -25,7 +25,9 @@ If application code replaces the entire `<select>` node, initialize Chosen on th
 
 ## Width is zero or incorrect
 
-A hidden select cannot be measured reliably. Initialize after it becomes measurable or pass a width:
+A hidden select cannot be measured reliably unless it has an explicit CSS
+width. Chosen uses that width when available. Otherwise, initialize after the
+select becomes measurable or pass a width:
 
 ```js
 $(".chosen-select").chosen({ width: "100%" });
