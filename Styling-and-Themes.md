@@ -153,4 +153,16 @@ Use the maintained demo’s dark rules in [`docs/docsupport/style.css`](https://
 
 If the source select is hidden when Chosen initializes, pass an explicit `width`. Use `dropdown_width` when the result menu should be wider than the closed control.
 
-A dropdown is still an element inside its containing block. An ancestor with `overflow: hidden` can clip it; remove that clipping rule, move the control, or provide application-specific overlay behavior.
+By default, the dropdown stays positioned beneath its Chosen control. If an
+ancestor with `overflow: hidden` clips it, opt into fixed positioning:
+
+```js
+$("#project").chosen({dropdown_position: "fixed"});
+```
+
+The dropdown stays aligned as the page or a containing element scrolls and
+when the window resizes. A transformed or paint-contained ancestor can still
+clip a fixed descendant; remove that ancestor style or use another layout in
+that case. Try the [live clipping example](https://jjj.github.io/chosen/#clipped-dropdowns).
+
+![Fixed dropdown visible below a clipped panel](images/chosen-overflow-dropdown.png)

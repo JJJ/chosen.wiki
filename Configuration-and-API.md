@@ -82,7 +82,7 @@ With an empty search, Command/Ctrl+A selects all and Command/Ctrl+Shift+A desele
 - `placeholder_text` as a shared fallback for either select type
 - `no_results_text` and `results_count_text`
 - `display_selected_value` and `include_group_label_in_selected`
-- `width`, `dropdown_width`, and `rtl`
+- `width`, `dropdown_width`, `dropdown_position`, and `rtl`
 - `inherit_select_classes` and `inherit_option_classes`
 
 Placeholder precedence is `data-placeholder`, native `placeholder`, the
