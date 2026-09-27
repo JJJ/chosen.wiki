@@ -14,6 +14,22 @@ $(".chosen-select").chosen({
 
 The live [Options and API reference](https://jjj.github.io/chosen/options.html) is the canonical table of defaults. This page groups the most useful settings by task.
 
+## jQuery plugin interface
+
+The jQuery adapter exposes `$.fn.chosen.Constructor` and
+`$.fn.chosen.AbstractConstructor` for integrations that extend Chosen. If
+another plugin used the same name, `noConflict()` restores that plugin and
+returns Chosen's plugin function:
+
+```js
+var chosenPlugin = $.fn.chosen.noConflict();
+$.fn.myChosen = chosenPlugin;
+$(".chosen-select").myChosen();
+```
+
+Regular `.chosen()` calls remain unchanged. Prefer per-control options over
+editing a constructor prototype when configuring one select.
+
 ## Search
 
 - `disable_search` and `disable_search_threshold`
