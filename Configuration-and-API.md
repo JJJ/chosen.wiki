@@ -115,6 +115,8 @@ Option creation is opt-in. With `create_option: true`, Chosen offers to append
 the typed search as a selected option when no result matches. A function can be
 passed instead if the application needs to validate or save the option itself;
 that callback receives the search text with the Chosen instance as `this`.
+The callback must add the option itself, for example by calling
+`this.select_append_option({value: text, text: text})` after validation.
 
 ```js
 $(".chosen-select").chosen({
