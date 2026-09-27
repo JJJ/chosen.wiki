@@ -72,6 +72,7 @@ After adding or removing the marker, trigger `chosen:updated`. Try the
 - `max_selected_options`
 - `deselect_selected_results` to remove selections from result rows
 - `max_items_shown`, `more_items_text`, and `show_fewer_items_text`
+- `paste_multiple_values` for selecting existing options from delimited pasted text
 - `display_selected_options` and `display_disabled_options`
 - `backspace_deletes_choices` and `single_backstroke_delete`
 - `multiselect_allow_tab_to_select`
@@ -82,6 +83,18 @@ After adding or removing the marker, trigger `chosen:updated`. Try the
 visible list of selected chips. With `deselect_selected_results: true`, enabled
 selected items remain in the dropdown with a remove mark and can be deselected
 there by pointer or Enter. Disabled selected items remain unchanged.
+
+With `paste_multiple_values: true` on a multiple select, a paste containing
+commas, semicolons, tabs, or line breaks selects matching existing options.
+Values match exactly; labels match without case sensitivity when unique.
+Unknown, disabled, hidden, ambiguous, and over-limit entries remain in the
+search field for editing. Chosen does not create options. The native select
+receives one input and change event if the selection changes. Try the
+[jQuery](https://jjj.github.io/chosen/#paste-multiple-values) or
+[Prototype](https://jjj.github.io/chosen/index.proto.html#paste-multiple-values)
+demo.
+
+![Three existing projects selected by one paste](images/chosen-paste-multiple.png)
 
 ![Selected results in a multiple select with remove marks](images/chosen-selected-results.png)
 
