@@ -18,6 +18,7 @@ The live [Options and API reference](https://jjj.github.io/chosen/options.html) 
 
 - `disable_search` and `disable_search_threshold`
 - `search_contains`, `search_in_values`, and `case_sensitive_search`
+- `highlight_prefix_matches` to prefer a visible label-prefix match for keyboard selection during contains searches
 - `split_search_terms` and `enable_split_word_search`
 - `min_search_length`, `max_search_length`, and `search_delay`
 - `group_search` and `max_shown_results`
@@ -49,6 +50,18 @@ setting, `search_contains` can match later in the option too. Try the
 [Prototype](https://jjj.github.io/chosen/index.proto.html#search-recipes) demo.
 
 ![Punctuation prefix search matching the first option only](images/chosen-prefix-search.png)
+
+With `search_contains: true`, a search for “a” can match React before Angular
+because Chosen keeps the source option order. Set
+`highlight_prefix_matches: true` to initially highlight Angular for Enter
+selection while leaving both the result list and native select in their
+original order. The preference applies to rendered, selectable results; a
+custom `search_matcher` keeps its own behavior. Compare the
+[jQuery](https://jjj.github.io/chosen/#prefix-highlight) and
+[Prototype](https://jjj.github.io/chosen/index.proto.html#prefix-highlight)
+demos.
+
+![Angular highlighted ahead of an earlier contains match](images/chosen-prefix-highlight.png)
 
 To offer a fallback choice even when nothing matches, mark the original option:
 
