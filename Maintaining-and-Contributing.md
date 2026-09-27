@@ -9,6 +9,7 @@ Chosen is a maintained fork of Harvest Chosen. The project accepts focused fixes
 3. Reproduce the behavior against current `master`.
 4. Preserve current defaults unless new behavior is intentionally opt-in.
 5. Update both jQuery and Prototype adapters when shared behavior changes.
+6. Follow the repository's `AGENTS.md` documentation and verification guidance.
 
 ## Build and test
 
@@ -36,6 +37,9 @@ CoffeeScript and SCSS remain the editable sources. Built JavaScript, CSS, source
 ## Compatibility notes
 
 Document user-visible behavior in `CHANGELOG.md`. Add a developer note when generated markup, classes, IDs, or nesting changes, even when the visible behavior is a bug fix.
+Update the live Options page for new settings, add jQuery and Prototype examples
+when the behavior benefits from trying it, and keep the corresponding wiki
+guide and screenshots current.
 
 ## Releases
 

@@ -19,19 +19,45 @@ The live [Options and API reference](https://jjj.github.io/chosen/options.html) 
 - `disable_search` and `disable_search_threshold`
 - `search_contains`, `search_in_values`, and `case_sensitive_search`
 - `split_search_terms` and `enable_split_word_search`
-- `min_search_length` and `search_delay`
+- `min_search_length`, `max_search_length`, and `search_delay`
 - `group_search` and `max_shown_results`
+- `normalize_search_text` for accent-aware matching
+- `search_matcher` for fully custom filtering; it replaces Chosen's built-in matching and highlighting
+- `search_input_type` for integrations that need the previous `type="text"` search field instead of the current `type="search"` default
 - Per-option aliases through `data-search-text`
+
+For example, an alias lets “espresso” find Café without changing its label:
+
+```html
+<option value="cafe" data-search-text="coffee espresso">Café</option>
+```
+
+Use `normalize_search_text` to transform both the query and option text before
+matching. A `search_matcher(query, item)` callback gets the parsed option or
+group and returns a boolean; custom matches cannot highlight a substring
+because the callback returns no match position. `min_search_length` hides
+results until enough text is entered, while `search_delay` waits before
+updating results. `max_search_length` limits the text passed into matching,
+without limiting what the user can type.
 
 ## Selection
 
 - `allow_single_deselect`
 - `max_selected_options`
+- `deselect_selected_results` to remove selections from result rows
 - `max_items_shown`, `more_items_text`, and `show_fewer_items_text`
 - `display_selected_options` and `display_disabled_options`
 - `backspace_deletes_choices` and `single_backstroke_delete`
 - `multiselect_allow_tab_to_select`
 - `hide_results_on_select`
+- `open_on_label_click` to choose whether associated labels also open the dropdown
+
+`max_selected_options` limits selection. `max_items_shown` only shortens the
+visible list of selected chips. With `deselect_selected_results: true`, enabled
+selected items remain in the dropdown with a remove mark and can be deselected
+there by pointer or Enter. Disabled selected items remain unchanged.
+
+![Selected results in a multiple select with remove marks](images/chosen-selected-results.png)
 
 ## Bulk actions
 
@@ -53,10 +79,16 @@ With an empty search, Command/Ctrl+A selects all and Command/Ctrl+Shift+A desele
 ## Display
 
 - `placeholder_text_single` and `placeholder_text_multiple`
+- `placeholder_text` as a shared fallback for either select type
 - `no_results_text` and `results_count_text`
 - `display_selected_value` and `include_group_label_in_selected`
 - `width`, `dropdown_width`, and `rtl`
 - `inherit_select_classes` and `inherit_option_classes`
+
+Placeholder precedence is `data-placeholder`, native `placeholder`, the
+type-specific option, the shared `placeholder_text` option, then Chosen's
+default. A single select needs an empty first option for a placeholder and
+`allow_single_deselect`.
 
 ### Summarizing selected choices
 
@@ -76,6 +108,43 @@ See the [live options reference](https://jjj.github.io/chosen/options.html) for
 the defaults.
 
 ![A multiple select showing two choices and a Show 2 more button](images/chosen-summary-selected.png)
+
+## Creating options from search
+
+Option creation is opt-in. With `create_option: true`, Chosen offers to append
+the typed search as a selected option when no result matches. A function can be
+passed instead if the application needs to validate or save the option itself;
+that callback receives the search text with the Chosen instance as `this`.
+
+```js
+$(".chosen-select").chosen({
+  create_option: true,
+  persistent_create_option: true,
+  skip_no_results: true,
+  create_option_text: "Add project:"
+});
+```
+
+`persistent_create_option` keeps the action available alongside partial
+matches, unless the search exactly matches an existing option.
+`skip_no_results` hides the no-results row when creation is enabled. Set the
+text per control with `data-create_option_text`; use `data-no_results_text` for
+the no-results message. Both attributes override their corresponding options.
+
+![Creating a new option from a search](images/chosen-create-option.png)
+
+## Select attributes and parser data
+
+- `select-by-group` lets a multiple select choose available options by clicking an optgroup label.
+- `readonly` prevents changes but keeps the original select enabled for form submission. Trigger `chosen:updated` after changing it.
+- `selected`, `disabled`, and `hidden` on options retain their native meanings.
+- A native `placeholder` attribute is used when `data-placeholder` is absent.
+- `data-search-text` adds search aliases without changing displayed labels.
+- `parser_config: {copy_data_attributes: true}` copies each option's `data-*` attributes into its parsed result data for advanced integrations. Alias search does not require this setting.
+
+For broader examples, see the [jQuery demo](https://jjj.github.io/chosen/) and
+[Prototype demo](https://jjj.github.io/chosen/index.proto.html). The
+[options table](https://jjj.github.io/chosen/options.html) lists defaults.
 
 ## Events from Chosen
 

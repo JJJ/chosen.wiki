@@ -8,6 +8,44 @@ The example pages support the operating-system color scheme and include a Light 
 | --- | --- |
 | ![Chosen example page in light mode](images/chosen-theme-light.png) | ![Chosen example page in dark mode](images/chosen-theme-dark.png) |
 
+## Theme variables
+
+The compiled stylesheet exposes CSS custom properties, so applications can
+theme one control or a whole page without rebuilding Chosen. Set them on a
+wrapper or on `.chosen-container`:
+
+```css
+.project-picker .chosen-container {
+  --chosen-control-background: #fff;
+  --chosen-dropdown-background: #fff;
+  --chosen-text-color: #263238;
+  --chosen-border-color: #8896a5;
+  --chosen-active-color: #2563eb;
+  --chosen-highlight-color: #2563eb;
+  --chosen-focus-ring-color: #2563eb;
+}
+```
+
+The [Options page](https://jjj.github.io/chosen/options.html#styling) lists the
+available variables, including separate control, dropdown, search, selected
+choice, focus, icon, and density settings. Tailwind integrations can map those
+properties to theme tokens in a components layer; Chosen does not need
+Tailwind at runtime.
+
+If your build compiles the distributed Sass, override its `!default` variables
+before loading Chosen:
+
+```scss
+@use "chosen-jjj/sass/chosen" with (
+  $chosen-text-color: #263238,
+  $chosen-active-color: #2563eb,
+  $chosen-border-color: #8896a5
+);
+```
+
+Use CSS custom properties for runtime theme switching. Sass variables set
+compile-time defaults.
+
 ## Useful selectors
 
 | Part | Selector |
@@ -22,7 +60,13 @@ The example pages support the operating-system color scheme and include a Light 
 | Highlighted result | `.highlighted` |
 | Selected result | `.result-selected` |
 | Selected multiple choice | `.search-choice` |
+| Selected-choice summary | `.chosen-choice-summary` |
+| Removable selected result | `.chosen-result-deselectable` |
+| Select all / Deselect all row | `[data-chosen-action]` |
+| Results announcement | `.chosen-results-status` |
 | Disabled instance | `.chosen-disabled` |
+| Readonly instance | `.chosen-readonly` |
+| Open / active instance | `.chosen-with-drop` / `.chosen-container-active` |
 
 ## Scope styles to one control
 

@@ -14,6 +14,8 @@ Use a normal label with a matching `for` and `id`:
 ```
 
 Label clicks focus the generated control. The `open_on_label_click` option controls whether that focus also opens the dropdown.
+By default, a label opens a multiple select and only focuses a single select.
+Set the option explicitly to make them behave alike.
 
 ## Keyboard behavior
 
@@ -29,7 +31,17 @@ Label clicks focus the generated control. The `open_on_label_click` option contr
 | Command/Ctrl+A | Select all when bulk actions are enabled and search is empty |
 | Command/Ctrl+Shift+A | Deselect all when enabled and search is empty |
 
+When search is disabled on a single select, typing letters moves to a result
+with that prefix. With `multiselect_allow_tab_to_select: true`, Tab selects a
+highlighted multiple-select result. With `deselect_selected_results: true`,
+Enter on an enabled selected result removes it.
+
 When a search field contains text, editing keys keep their native text-field behavior.
+
+Chosen announces the number of available results through a live status element.
+Use `results_count_text(count)` to localize that message. Keep a meaningful
+label on the native select; Chosen copies its accessible name and description
+to the generated control.
 
 ## Dynamic attributes
 
