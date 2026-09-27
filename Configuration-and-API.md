@@ -40,6 +40,15 @@ results until enough text is entered, while `search_delay` waits before
 updating results. `max_search_length` limits the text passed into matching,
 without limiting what the user can type.
 
+For punctuation-prefixed values, combine `enable_split_word_search: false`
+with `search_contains: true` to match only from the start of an option. A query
+for `<01M` finds `<01M Fund`, but not `Other <01M Fund`. Without the start-only
+setting, `search_contains` can match later in the option too. Try the
+[jQuery](https://jjj.github.io/chosen/#search-recipes) or
+[Prototype](https://jjj.github.io/chosen/index.proto.html#search-recipes) demo.
+
+![Punctuation prefix search matching the first option only](images/chosen-prefix-search.png)
+
 ## Selection
 
 - `allow_single_deselect`
