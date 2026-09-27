@@ -27,6 +27,7 @@ The live [Options and API reference](https://jjj.github.io/chosen/options.html) 
 
 - `allow_single_deselect`
 - `max_selected_options`
+- `max_items_shown`, `more_items_text`, and `show_fewer_items_text`
 - `display_selected_options` and `display_disabled_options`
 - `backspace_deletes_choices` and `single_backstroke_delete`
 - `multiselect_allow_tab_to_select`
@@ -56,6 +57,25 @@ With an empty search, Command/Ctrl+A selects all and Command/Ctrl+Shift+A desele
 - `display_selected_value` and `include_group_label_in_selected`
 - `width`, `dropdown_width`, and `rtl`
 - `inherit_select_classes` and `inherit_option_classes`
+
+### Summarizing selected choices
+
+For a multiple select with many selected values, `max_items_shown` keeps the
+visible chip list short. This only changes the display; every selected option
+remains selected in the original `<select>`. The summary button expands the
+hidden chips, then offers “Show fewer...” to return to the compact view.
+`max_selected_options` serves a different purpose: it limits selection.
+
+```js
+$(".chosen-select").chosen({max_items_shown: 2});
+```
+
+The default summary reads “Show 2 more...” when two choices are hidden. Use
+`more_items_text` and `show_fewer_items_text` to localize or replace the labels.
+See the [live options reference](https://jjj.github.io/chosen/options.html) for
+the defaults.
+
+![A multiple select showing two choices and a Show 2 more button](images/chosen-summary-selected.png)
 
 ## Events from Chosen
 
