@@ -25,6 +25,7 @@ The live [Options and API reference](https://jjj.github.io/chosen/options.html) 
 - `search_matcher` for fully custom filtering; it replaces Chosen's built-in matching and highlighting
 - `search_input_type` for integrations that need the previous `type="text"` search field instead of the current `type="search"` default
 - Per-option aliases through `data-search-text`
+- A `data-chosen-always-visible` marker for options such as “Other” that should remain available while searching
 
 For example, an alias lets “espresso” find Café without changing its label:
 
@@ -48,6 +49,22 @@ setting, `search_contains` can match later in the option too. Try the
 [Prototype](https://jjj.github.io/chosen/index.proto.html#search-recipes) demo.
 
 ![Punctuation prefix search matching the first option only](images/chosen-prefix-search.png)
+
+To offer a fallback choice even when nothing matches, mark the original option:
+
+```html
+<option value="other" data-chosen-always-visible>Other</option>
+```
+
+The marked option stays in its native order and remains selectable when the
+search has no ordinary match. It also appears beyond `max_shown_results`, but
+Select all does not select it unless its label actually matches the query.
+Hidden options and `display_disabled_options: false` still take precedence.
+After adding or removing the marker, trigger `chosen:updated`. Try the
+[jQuery](https://jjj.github.io/chosen/#search-recipes) or
+[Prototype](https://jjj.github.io/chosen/index.proto.html#search-recipes) country demo.
+
+![The Other option remains available while searching for France](images/chosen-always-visible-other.png)
 
 ## Selection
 
