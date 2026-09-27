@@ -95,6 +95,20 @@ before loading Chosen:
 Use CSS custom properties for runtime theme switching. Sass variables set
 compile-time defaults.
 
+## Editing the control icons
+
+The [four source SVGs](https://github.com/JJJ/chosen/tree/master/sass/icons)
+for the chevrons, search, clear, and active-clear icons ship with the repository
+and npm package. Edit one under `sass/icons/` and run `npm run build` in a source
+checkout. The build embeds the edited SVG in the Sass defaults and generated
+CSS, so the default stylesheet still needs no separate image requests.
+
+For an application-only override, set the corresponding
+`--chosen-icon-chevrons`, `--chosen-icon-search`, `--chosen-icon-clear`, or
+`--chosen-icon-clear-active` CSS variable to a `url(...)` image. The
+[Options page](https://jjj.github.io/chosen/options.html#styling) lists these
+variables alongside the other theme settings.
+
 ## Useful selectors
 
 | Part | Selector |
