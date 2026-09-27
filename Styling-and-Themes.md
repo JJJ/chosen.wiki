@@ -32,6 +32,55 @@ choice, focus, icon, and density settings. Tailwind integrations can map those
 properties to theme tokens in a components layer; Chosen does not need
 Tailwind at runtime.
 
+## Tailwind and scoped themes
+
+Load `chosen.css` and define the desired tokens in your Tailwind components
+layer. This works with Tailwind Preflight and the forms plugin; the compiled
+Chosen stylesheet still works on pages that do not use Tailwind.
+
+```css
+@import "tailwindcss";
+@plugin "@tailwindcss/forms";
+
+@layer components {
+  .chosen-container,
+  .chosen-react {
+    --chosen-control-background: var(--color-white);
+    --chosen-text-color: var(--color-slate-900);
+    --chosen-border-color: var(--color-slate-300);
+    --chosen-border-radius: var(--radius-lg);
+    --chosen-focus-ring-color: var(--color-indigo-500);
+    --chosen-highlight-color: var(--color-indigo-600);
+    --chosen-highlight-background: var(--color-indigo-600);
+  }
+
+  .dark .chosen-container,
+  .dark .chosen-react {
+    color-scheme: dark;
+    --chosen-control-background: var(--color-slate-900);
+    --chosen-dropdown-background: var(--color-slate-800);
+    --chosen-text-color: var(--color-slate-100);
+    --chosen-group-color: var(--color-slate-300);
+    --chosen-muted-color: var(--color-slate-300);
+    --chosen-active-color: var(--color-indigo-300);
+    --chosen-disabled-opacity: 1;
+  }
+}
+```
+
+`--chosen-highlight-color` controls the classic dropdown highlight;
+`--chosen-highlight-background` controls React's. Set both for a shared palette.
+The full light/dark example and the token reference live on the
+[Options page](https://jjj.github.io/chosen/options.html#styling). A separate
+control can use its own wrapper or `.chosen-container` token overrides.
+
+![Tailwind dark theme with Select all and Deselect all](images/chosen-tailwind-dark-bulk-actions.png)
+
+To show an invalid border, set `aria-invalid="true"` on the original select,
+or `aria-invalid={true}` on React `Chosen`. The opt-in border uses
+`--chosen-invalid-border-color` (`#dc2626` by default); native `:invalid`
+alone does not change Chosen's appearance.
+
 If your build compiles the distributed Sass, override its `!default` variables
 before loading Chosen:
 
