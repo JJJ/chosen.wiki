@@ -82,8 +82,12 @@ With an empty search, Command/Ctrl+A selects all and Command/Ctrl+Shift+A desele
 - `placeholder_text` as a shared fallback for either select type
 - `no_results_text` and `results_count_text`
 - `display_selected_value` and `include_group_label_in_selected`
-- `width`, `dropdown_width`, `dropdown_position`, and `rtl`
+- `width`, `dropdown_width`, `dropdown_position`, `recalculate_width_on_update`, and `rtl`
 - `inherit_select_classes` and `inherit_option_classes`
+
+For a select populated after initialization, set `recalculate_width_on_update: true` and trigger `chosen:updated` after adding options. Chosen then measures the native select again and updates the control width. The setting defaults to `false`, and an explicit `width` takes precedence. If the select's parent is hidden, Chosen keeps its previous width until a later update can measure it. Try the [jQuery](https://jjj.github.io/chosen/#custom-width-support) or [Prototype](https://jjj.github.io/chosen/index.proto.html#custom-width-support) demo.
+
+![Control width after adding a longer option](images/chosen-width-update.png)
 
 Placeholder precedence is `data-placeholder`, native `placeholder`, the
 type-specific option, the shared `placeholder_text` option, then Chosen's

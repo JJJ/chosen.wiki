@@ -35,6 +35,10 @@ select becomes measurable or pass a width:
 $(".chosen-select").chosen({ width: "100%" });
 ```
 
+If options are added after Chosen initializes and the control keeps its old
+width, initialize with `recalculate_width_on_update: true`, then trigger
+`chosen:updated`. An explicit `width` continues to take precedence.
+
 ## Dropdown is clipped
 
 Check ancestors for `overflow: hidden`, `overflow: auto`, transforms, stacking contexts, and modal-specific layout rules. `z-index` cannot escape ancestor clipping.
