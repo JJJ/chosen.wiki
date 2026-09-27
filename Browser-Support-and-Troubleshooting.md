@@ -1,6 +1,8 @@
 # Browser support and troubleshooting
 
 Chosen’s original compatibility target includes Chrome, Firefox, Safari, and Internet Explorer 9. The maintained automated browser suite currently runs in Chrome with jQuery 4.0, 3.5, 1.12, and 1.7, plus Prototype 1.7. Mobile WebKit scenarios have separate coverage.
+The jQuery adapter focuses its native search input directly after selection, so
+it does not require jQuery's deprecated `.focus()` event shorthand.
 
 This describes test coverage, not a promise that every historical browser receives equal maintenance.
 
