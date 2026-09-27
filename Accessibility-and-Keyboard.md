@@ -42,6 +42,9 @@ highlighted multiple-select result. With `deselect_selected_results: true`,
 Enter on an enabled selected result removes it.
 
 When a search field contains text, editing keys keep their native text-field behavior.
+Keyboard navigation scrolls the highlighted result into view. Pointer hover
+highlights a result without moving the list, so a partly visible option stays
+under the pointer.
 
 Chosen announces the number of available results through a live status element.
 Use `results_count_text(count)` to localize that message. Keep a meaningful
