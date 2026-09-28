@@ -249,10 +249,20 @@ For broader examples, see the [jQuery demo](https://jjj.github.io/chosen/) and
 Bind application behavior to the source select:
 
 ```js
+$(".chosen-select").on("change", function (event, details) {
+  console.log(this.value, details);
+});
+
 $(".chosen-select").on("chosen:no_results", function (event, details) {
   console.log(details.chosen);
 });
 ```
+
+In the jQuery adapter, Chosen includes `selected` for a new value and
+`deselected` for a removed value in the extra `input` and `change` event
+parameter. Switching a single select includes both; clearing it includes only
+`deselected`. The initial blank placeholder is not a deselected value.
+Prototype emits native `input` and `change` events without this extra parameter.
 
 Available events include `chosen:ready`, `chosen:maxselected`, `chosen:search_updated`, `chosen:showing_dropdown`, `chosen:hiding_dropdown`, `chosen:search`, and `chosen:no_results`.
 

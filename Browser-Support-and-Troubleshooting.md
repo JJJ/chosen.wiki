@@ -53,7 +53,7 @@ The maintained fork initializes on mobile browsers. Its single and multiple pick
 
 Chosen keeps search input text at least 16px on touch devices to avoid iPhone Safari's automatic focus zoom. The rest of the control keeps its configured font size, and users can still zoom the page normally. The screenshot uses the touch sizing from PR #184.
 
-This screenshot comes from a desktop WebKit phone-size test. That environment does not show the iOS on-screen keyboard or verify the focus animation on a physical iPhone. Include that detail when testing on a device.
+This screenshot comes from a desktop WebKit phone-size test, which does not show the iOS on-screen keyboard. The 16px search input was also tested on a physical iPhone in Safari and stopped the focus zoom observed before the change.
 
 When reporting a mobile bug, include:
 
