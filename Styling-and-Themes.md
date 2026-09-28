@@ -95,6 +95,28 @@ before loading Chosen:
 Use CSS custom properties for runtime theme switching. Sass variables set
 compile-time defaults.
 
+## Relative sizing
+
+Chosen keeps its familiar pixel defaults. Scope relative values to a form when
+its controls should follow the root font size:
+
+```css
+.relative-form .chosen-container {
+  --chosen-font-size: 1rem;
+  --chosen-control-line-height: 1.5rem;
+  --chosen-control-padding-block: 0.3rem;
+  --chosen-search-padding-inline-end: 2rem;
+  --chosen-result-padding-block: 0.35rem;
+  --chosen-icon-size: 1rem;
+}
+```
+
+The embedded SVG icons scale with `--chosen-icon-size` (15px by default). Try
+the [jQuery demo](https://jjj.github.io/chosen/#relative-size-support) or
+[Prototype demo](https://jjj.github.io/chosen/index.proto.html#relative-size-support).
+
+![A Chosen dropdown with relative text, spacing, and SVG icon sizes](images/chosen-relative-size.png)
+
 ## Editing the control icons
 
 The [four source SVGs](https://github.com/JJJ/chosen/tree/master/sass/icons)
