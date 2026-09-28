@@ -30,6 +30,18 @@ $(".chosen-select").myChosen();
 Regular `.chosen()` calls remain unchanged. Prefer per-control options over
 editing a constructor prototype when configuring one select.
 
+## Shared initialization defaults
+
+Set defaults before creating controls when the same options apply throughout an application:
+
+```js
+$.fn.chosen.defaults = {placeholder_text_single: "Choose an item"};
+$(".chosen-select").chosen();
+$(".project-select").chosen({placeholder_text_single: "Choose a project"});
+```
+
+For Prototype, set `Chosen.defaults` before calling `new Chosen(...)`. Each adapter has its own defaults object. You can replace the object or change its properties. Defaults apply only to controls initialized afterward; explicit options for one control take precedence. Chosen copies the options one level deep for each new instance. The native select's `data-placeholder` or `placeholder` attribute still takes precedence over placeholder options. See the [live defaults examples](https://jjj.github.io/chosen/#initialization-defaults) in both demo adapters.
+
 ## Search
 
 - `disable_search` and `disable_search_threshold`
