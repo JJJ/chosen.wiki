@@ -47,7 +47,13 @@ Chosen supports opening upward when there is not enough viewport room, but it do
 
 ## Mobile behavior
 
-The maintained fork initializes on mobile browsers. When reporting a mobile bug, include:
+The maintained fork initializes on mobile browsers. Its single and multiple pickers use an anchored dropdown, which can open upward near the bottom of the viewport. The Prototype and jQuery adapters have phone-sized WebKit tests for tapping a single select, searching, and selecting an option; the Prototype tap behavior was corrected in [PR #183](https://github.com/JJJ/chosen/pull/183).
+
+![Prototype single select open in a phone-sized WebKit viewport](images/chosen-phone-single.png)
+
+This screenshot comes from a desktop WebKit phone-size test. That environment does not show the iOS on-screen keyboard or establish whether a physical iPhone will zoom when its search input receives focus. Include that detail when testing on a device.
+
+When reporting a mobile bug, include:
 
 - Chosen version and adapter
 - jQuery or Prototype version
