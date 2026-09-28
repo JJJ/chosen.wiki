@@ -185,14 +185,32 @@ For application themes, override the control, dropdown, inputs, results, choices
 
 Use the maintained demo’s dark rules in [`docs/docsupport/style.css`](https://github.com/JJJ/chosen/blob/master/docs/docsupport/style.css) as a complete example.
 
+## CSS-controlled width
+
+Chosen measures the native select and sets the generated container's width by default. Pass `width: false` to leave that width unset and size the container with a stylesheet instead:
+
+```js
+$("#project").chosen({width: false});
+```
+
+```css
+#project_chosen {
+  width: 24rem;
+  max-width: 100%;
+}
+```
+
+This works in both the jQuery and Prototype adapters. The container still receives the usual `chosen-container` class and an ID based on the select's ID. `recalculate_width_on_update` will not replace the CSS width. This setting removes the container's inline width only; other Chosen behavior can still set inline styles, so it does not by itself make a strict `style-src` Content Security Policy work. Try the [live CSS width example](https://jjj.github.io/chosen/#custom-width-support).
+
 ## Layout problems
 
 If the source select is hidden when Chosen initializes, pass an explicit
-`width`. Use `dropdown_width` when the result menu should be wider than the
-closed control. An explicitly sized dropdown floats as a separate surface;
-`dropdown_width: "100%"` intentionally keeps the same width while retaining
-that detached treatment. Customize its separation and elevation with
-`--chosen-floating-dropdown-gap` and `--chosen-floating-dropdown-shadow`.
+`width` or use `width: false` with a CSS width. Use `dropdown_width` when
+the result menu should be wider than the closed control. An explicitly sized
+dropdown floats as a separate surface; `dropdown_width: "100%"` intentionally
+keeps the same width while retaining that detached treatment. Customize its
+separation and elevation with `--chosen-floating-dropdown-gap` and
+`--chosen-floating-dropdown-shadow`.
 
 By default, the dropdown stays positioned beneath its Chosen control. If an
 ancestor with `overflow: hidden` clips it, opt into fixed positioning:
