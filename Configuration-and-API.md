@@ -155,6 +155,12 @@ With an empty search, Command/Ctrl+A selects all and Command/Ctrl+Shift+A desele
 
 For a select populated after initialization, set `recalculate_width_on_update: true` and trigger `chosen:updated` after adding options. Chosen then measures the native select again and updates the control width. The setting defaults to `false`, and an explicit `width` takes precedence. If the select's parent is hidden, Chosen keeps its previous width until a later update can measure it. Try the [jQuery](https://jjj.github.io/chosen/#custom-width-support) or [Prototype](https://jjj.github.io/chosen/index.proto.html#custom-width-support) demo.
 
+Setting `dropdown_width` also presents the results as a separate floating
+surface, with complete corners and a small gap from the closed control. Use a
+wider value for long result labels, `max-content` for intrinsic sizing, or
+`100%` when the dropdown should stay the same width but retain the detached
+treatment. Right-to-left dropdowns align to the control's right edge.
+
 ![Control width after adding a longer option](images/chosen-width-update.png)
 
 Placeholder precedence is `data-placeholder`, native `placeholder`, the

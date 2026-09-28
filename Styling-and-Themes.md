@@ -187,7 +187,12 @@ Use the maintained demo’s dark rules in [`docs/docsupport/style.css`](https://
 
 ## Layout problems
 
-If the source select is hidden when Chosen initializes, pass an explicit `width`. Use `dropdown_width` when the result menu should be wider than the closed control.
+If the source select is hidden when Chosen initializes, pass an explicit
+`width`. Use `dropdown_width` when the result menu should be wider than the
+closed control. An explicitly sized dropdown floats as a separate surface;
+`dropdown_width: "100%"` intentionally keeps the same width while retaining
+that detached treatment. Customize its separation and elevation with
+`--chosen-floating-dropdown-gap` and `--chosen-floating-dropdown-shadow`.
 
 By default, the dropdown stays positioned beneath its Chosen control. If an
 ancestor with `overflow: hidden` clips it, opt into fixed positioning:
