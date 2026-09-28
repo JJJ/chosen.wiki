@@ -210,6 +210,11 @@ the no-results message. Both attributes override their corresponding options.
 
 ## Select attributes and parser data
 
+Chosen displays native `<option>` labels as text. Nested HTML inside an option
+is not copied into result rows or selected choices. `no_results_text` and
+`create_option_text`, including their `data-*` overrides, are also plain text;
+HTML markup in those labels appears literally.
+
 - `select-by-group` lets a multiple select choose available options by clicking an optgroup label.
 - `readonly` prevents changes but keeps the original select enabled for form submission. Trigger `chosen:updated` after changing it.
 - `selected`, `disabled`, and `hidden` on options retain their native meanings.
