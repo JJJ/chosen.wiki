@@ -42,6 +42,37 @@ $(".project-select").chosen({placeholder_text_single: "Choose a project"});
 
 For Prototype, set `Chosen.defaults` before calling `new Chosen(...)`. Each adapter has its own defaults object. You can replace the object or change its properties. Defaults apply only to controls initialized afterward; explicit options for one control take precedence. Chosen copies the options one level deep for each new instance. The native select's `data-placeholder` or `placeholder` attribute still takes precedence over placeholder options. See the [live defaults examples](https://jjj.github.io/chosen/#initialization-defaults) in both demo adapters.
 
+## Per-select data attributes
+
+Both legacy adapters can read scalar options from the native select. Replace
+underscores in an option name with hyphens in the attribute:
+
+```html
+<select data-disable-search="true" data-allow-single-deselect="true"
+        data-width="100%" data-placeholder-text-single="Choose a project">
+  <option value=""></option>
+  <option>Atlas</option>
+  <option>Beacon</option>
+</select>
+```
+
+Explicit JavaScript options take precedence over these attributes, which take
+precedence over adapter-wide defaults. Boolean values must be `true` or
+`false`; numeric values must be nonnegative whole numbers. String settings use
+their literal value, and `data-width="false"` leaves width to CSS. Invalid or
+unknown attributes are ignored. Callbacks and object options, including
+`search_matcher` and `parser_config`, still require JavaScript. Attributes are
+read at initialization, so destroy and reinitialize Chosen after changing
+them. The existing `data-placeholder`, `data-no_results_text`, and
+`data-create_option_text` attributes retain their previous precedence.
+
+Try the [jQuery](https://jjj.github.io/chosen/#data-attribute-options) or
+[Prototype](https://jjj.github.io/chosen/index.proto.html#data-attribute-options)
+example. This screenshot shows the selected value and clear button configured
+by the select's attributes:
+
+![A data-configured Chosen select with a selected project and clear button](images/chosen-data-attributes.png)
+
 ## Search
 
 - `disable_search` and `disable_search_threshold`
