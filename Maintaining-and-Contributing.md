@@ -47,7 +47,13 @@ guide and screenshots current.
 - Composer package: [`jjj/chosen`](https://packagist.org/packages/jjj/chosen)
 - Release archives: [GitHub Releases](https://github.com/JJJ/chosen/releases)
 
-The GitHub Actions trusted-publishing workflow publishes npm releases. Follow the release checklist in the contributing guide rather than publishing from an arbitrary local checkout.
+The GitHub Actions trusted-publishing workflow publishes npm releases. GitHub
+Pages separately publishes the committed `docs/` directory whenever `master`
+changes. A tag by itself does not update the site. CI and the npm release
+workflow check that a fresh build leaves `dist/` and `docs/` unchanged, so
+release commits must include their generated site assets. Follow the release
+checklist in the contributing guide rather than publishing from an arbitrary
+local checkout.
 
 ## Credits
 
