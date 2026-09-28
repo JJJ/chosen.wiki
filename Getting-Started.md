@@ -16,6 +16,22 @@ Load jQuery before Chosen, then load the distributed stylesheet and adapter:
 <script src="node_modules/chosen-jjj/dist/js/chosen.jquery.js"></script>
 ```
 
+The jQuery adapter also works with AMD and CommonJS loaders. AMD registers a
+`jquery` dependency; CommonJS exports the installed `$.fn.chosen` function.
+For CommonJS, install jQuery alongside Chosen and make a DOM available before
+requiring the packages:
+
+```js
+const $ = require('jquery');
+const chosen = require('chosen-jjj');
+
+$('.chosen-select').chosen();
+```
+
+The Prototype adapter remains a browser-global script. See the
+[package boundaries](https://github.com/JJJ/chosen/blob/master/docs/package-boundaries.md)
+for import paths and integration details.
+
 ### Composer
 
 ```sh
