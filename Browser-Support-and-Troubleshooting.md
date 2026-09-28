@@ -51,7 +51,9 @@ The maintained fork initializes on mobile browsers. Its single and multiple pick
 
 ![Prototype single select open in a phone-sized WebKit viewport](images/chosen-phone-single.png)
 
-This screenshot comes from a desktop WebKit phone-size test. That environment does not show the iOS on-screen keyboard or establish whether a physical iPhone will zoom when its search input receives focus. Include that detail when testing on a device.
+Chosen keeps search input text at least 16px on touch devices to avoid iPhone Safari's automatic focus zoom. The rest of the control keeps its configured font size, and users can still zoom the page normally. The screenshot uses the touch sizing from PR #184.
+
+This screenshot comes from a desktop WebKit phone-size test. That environment does not show the iOS on-screen keyboard or verify the focus animation on a physical iPhone. Include that detail when testing on a device.
 
 When reporting a mobile bug, include:
 
