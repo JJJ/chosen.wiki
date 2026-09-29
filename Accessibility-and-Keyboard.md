@@ -25,12 +25,12 @@ Set the option explicitly to make them behave alike.
 | Key | Behavior |
 | --- | --- |
 | Tab / Shift+Tab | Move into or away from the control |
-| Enter | Open the dropdown or choose the highlighted result |
+| Enter | Open a focused closed dropdown or choose the highlighted result |
 | Escape | Close the dropdown without escaping to an ancestor control |
-| Up / Down | Move through available results |
+| Up / Down | Move through available results; Up from the first result closes a list with a selection |
 | Home / End | Move to the first or last available result when search is empty |
 | Page Up / Page Down | Move through longer result sets |
-| Backspace / Delete | Remove an eligible selected choice |
+| Backspace / Delete | Clear a focused closed single selection when `allow_single_deselect` is enabled with a blank first option; Backspace also removes an eligible multiple choice |
 | Command/Ctrl+A | Select all when bulk actions are enabled and search is empty |
 | Command/Ctrl+Shift+A | Deselect all when enabled and search is empty |
 
@@ -42,6 +42,7 @@ highlighted multiple-select result. With `deselect_selected_results: true`,
 Enter on an enabled selected result removes it.
 
 When a search field contains text, editing keys keep their native text-field behavior.
+These single-select shortcuts work in the jQuery, Prototype, Vanilla, and React editions.
 Keyboard navigation scrolls the highlighted result into view. Pointer hover
 highlights a result without moving the list, so a partly visible option stays
 under the pointer.

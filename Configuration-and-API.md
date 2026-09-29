@@ -140,7 +140,7 @@ After adding or removing the marker, trigger `chosen:updated`. Try the
 
 ## Selection
 
-- `allow_single_deselect`
+- `allow_single_deselect` (blank first option required; a focused closed control also clears with Backspace or Delete)
 - `max_selected_options`
 - `deselect_selected_results` to remove selections from result rows
 - `max_items_shown`, `more_items_text`, and `show_fewer_items_text`
