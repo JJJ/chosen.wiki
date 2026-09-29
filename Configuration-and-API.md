@@ -285,7 +285,11 @@ $(".chosen-select").on("change", function (event, details) {
 });
 
 $(".chosen-select").on("chosen:no_results", function (event, details) {
-  console.log(details.chosen);
+  details.no_results.find("span").text("Try another spelling");
+});
+
+$(".chosen-select").on("chosen:no_results_clear", function (event, details) {
+  console.log("No-results message cleared for", details.search_term);
 });
 ```
 
@@ -295,7 +299,7 @@ parameter. Switching a single select includes both; clearing it includes only
 `deselected`. The initial blank placeholder is not a deselected value.
 Prototype emits native `input` and `change` events without this extra parameter.
 
-Available events include `chosen:ready`, `chosen:maxselected`, `chosen:search_updated`, `chosen:showing_dropdown`, `chosen:hiding_dropdown`, `chosen:search`, and `chosen:no_results`.
+Available events include `chosen:ready`, `chosen:maxselected`, `chosen:search_updated`, `chosen:showing_dropdown`, `chosen:hiding_dropdown`, `chosen:search`, `chosen:no_results`, and `chosen:no_results_clear`. The two no-results events include `search_term` and the rendered `no_results` row; the clear event fires before removal. jQuery receives a collection, while Prototype receives an element. Vanilla dispatches equivalent native events on its source select with these values in `event.detail`. React uses `onNoResults(query)` and `onNoResultsClear(query)` callbacks.
 
 ## Events sent to Chosen
 
