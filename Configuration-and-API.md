@@ -187,6 +187,21 @@ With an empty search, Command/Ctrl+A selects all and Command/Ctrl+Shift+A desele
 
 ![Select all and Deselect all in a multiple Chosen control](images/chosen-bulk-actions-dark.png)
 
+## Shift-select a range
+
+Set `shift_select_range: true` on a multiple select to add a range of visible
+options. Select an item, then Shift-click another. Chosen selects the options
+between them, skips disabled options, preserves choices outside the range, and
+respects `max_selected_options`. The anchor must remain visible under the
+current search filter. Omit the setting to keep the existing click behavior.
+React uses `shiftSelectRange`; source markup can use
+`data-shift-select-range="true"` in the classic and Vanilla editions.
+
+Try it in the [jQuery](https://jjj.github.io/chosen/#shift-range-selection),
+[Prototype](https://jjj.github.io/chosen/index.proto.html#shift-range-selection),
+[Vanilla](https://jjj.github.io/chosen/native.html#shift-range-selection), or
+[React](https://jjj.github.io/chosen/react.html#shift-range-selection) demo.
+
 ## Display
 
 - `placeholder_text_single` and `placeholder_text_multiple`
