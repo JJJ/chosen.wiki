@@ -4,6 +4,14 @@ Chosen ships usable default styles without imposing an application theme. Load a
 
 The example pages support the operating-system color scheme and include a Light mode / Dark mode switch for testing.
 
+The Vanilla and React editions each ship a standalone stylesheet. Their
+controls, chips, summary buttons, grouped results, and dropdowns use shared
+`--chosen-*` theme tokens, but their CSS classes are edition-specific. Both
+allow narrow layouts without a fixed 12rem control minimum. Try the
+[Vanilla](https://jjj.github.io/chosen/native.html) and
+[React](https://jjj.github.io/chosen/react.html) demos at phone width and in
+both color schemes before adding application overrides.
+
 | Light | Dark |
 | --- | --- |
 | ![Chosen example page in light mode](images/chosen-theme-light.png) | ![Chosen example page in dark mode](images/chosen-theme-dark.png) |

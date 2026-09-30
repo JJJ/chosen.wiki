@@ -9,6 +9,7 @@ Chosen turns long native select boxes into searchable, keyboard-friendly control
 | I want to… | Read… |
 | --- | --- |
 | Install Chosen or upgrade from Harvest Chosen | [Getting started](Getting-Started) |
+| Use Chosen without a framework | [Vanilla JavaScript edition](Vanilla-JavaScript-Edition) |
 | Use Chosen without jQuery in React | [React edition](React-Edition) |
 | Find an option, event, or update method | [Configuration and API](Configuration-and-API) |
 | Change colors, dimensions, or search highlighting | [Styling and themes](Styling-and-Themes) |
@@ -20,6 +21,7 @@ Chosen turns long native select boxes into searchable, keyboard-friendly control
 
 - [jQuery demo](https://jjj.github.io/chosen/)
 - [Prototype demo](https://jjj.github.io/chosen/index.proto.html)
+- [Vanilla JavaScript demo](https://jjj.github.io/chosen/native.html)
 - [React demo](https://jjj.github.io/chosen/react.html)
 - [Options and API reference](https://jjj.github.io/chosen/options.html)
 - [Latest release](https://github.com/JJJ/chosen/releases/latest)
@@ -38,6 +40,6 @@ The distributed JavaScript, CSS, and SCSS files live in [`dist/`](https://github
 
 ## Project status
 
-Chosen is maintained here as a real fork. New work preserves the native `<select>` beneath the enhanced interface, keeps existing defaults stable, and supports both adapters unless a change is explicitly adapter-specific.
+Chosen is maintained here as a real fork. New work preserves the native `<select>` beneath the enhanced interface, keeps existing defaults stable, and checks behavior across the jQuery, Prototype, Vanilla JavaScript, and React editions.
 
 See the [changelog](https://github.com/JJJ/chosen/blob/master/CHANGELOG.md) for release history and developer notes about markup changes.
