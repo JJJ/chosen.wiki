@@ -191,10 +191,20 @@ With an empty search, Command/Ctrl+A selects all and Command/Ctrl+Shift+A desele
 
 - `placeholder_text_single` and `placeholder_text_multiple`
 - `placeholder_text` as a shared fallback for either select type
-- `no_results_text` and `results_count_text`
+- `no_results_text`, `no_results_template`, and `results_count_text`
 - `display_selected_value` and `include_group_label_in_selected`
 - `width`, `dropdown_width`, `dropdown_position`, `recalculate_width_on_update`, and `rtl`
 - `inherit_select_classes` and `inherit_option_classes`
+
+Use `no_results_template: "No match for {search}."` when a translation needs the
+search term inside or at the beginning of the message. The optional template
+overrides `no_results_text`; leaving out `{search}` omits the term. Both the
+message and search term render as text. React uses `noResultsTemplate`, and
+native select markup can use `data-no-results-template`. Try the
+[jQuery](https://jjj.github.io/chosen/#no-results-text-support),
+[Prototype](https://jjj.github.io/chosen/index.proto.html#no-results-text-support),
+[Vanilla](https://jjj.github.io/chosen/native.html#no-results-text-support), or
+[React](https://jjj.github.io/chosen/react.html#no-results-text-support) example.
 
 For a select populated after initialization, set `recalculate_width_on_update: true` and trigger `chosen:updated` after adding options. Chosen then measures the native select again and updates the control width. The setting defaults to `false`, and an explicit `width` takes precedence. If the select's parent is hidden, Chosen keeps its previous width until a later update can measure it. Try the [jQuery](https://jjj.github.io/chosen/#custom-width-support) or [Prototype](https://jjj.github.io/chosen/index.proto.html#custom-width-support) demo.
 
