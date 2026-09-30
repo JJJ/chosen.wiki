@@ -190,11 +190,24 @@ With an empty search, Command/Ctrl+A selects all and Command/Ctrl+Shift+A desele
 ## Display
 
 - `placeholder_text_single` and `placeholder_text_multiple`
+- `placeholder_text_multiple_selected` for an optional hint after a multiple-select choice
 - `placeholder_text` as a shared fallback for either select type
 - `no_results_text`, `no_results_template`, and `results_count_text`
 - `display_selected_value` and `include_group_label_in_selected`
 - `width`, `dropdown_width`, `dropdown_position`, `recalculate_width_on_update`, and `rtl`
-- `inherit_select_classes` and `inherit_option_classes`
+- `inherit_select_classes`, `inherit_option_classes`, and `inherit_optgroup_classes`
+
+Set `placeholder_text_multiple_selected: "Add another..."` to show a hint in
+the multiple select's search field after someone chooses an item. The original
+select remains the source of submitted values. Omit the option to keep the
+existing empty search field. React uses `placeholderTextMultipleSelected`, and
+source markup can use `data-placeholder-text-multiple-selected`. Try the
+[jQuery](https://jjj.github.io/chosen/#multiple-select),
+[Prototype](https://jjj.github.io/chosen/index.proto.html#multiple-select),
+[Vanilla](https://jjj.github.io/chosen/native.html#multiple-select), or
+[React](https://jjj.github.io/chosen/react.html#multiple-select) demo.
+
+![Add another hint beside a selected multiple-choice chip](images/chosen-add-more-hint.png)
 
 Set `inherit_optgroup_classes: true` to copy each selected option's parent
 `optgroup` classes to its chip in a multiple select. For example, give a Cars
