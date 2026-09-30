@@ -16,6 +16,7 @@ Chosen turns long native select boxes into searchable, keyboard-friendly control
 | Understand focus, labels, and keyboard behavior | [Accessibility and keyboard](Accessibility-and-Keyboard) |
 | Diagnose browser, layout, or dynamic-update trouble | [Browser support and troubleshooting](Browser-Support-and-Troubleshooting) |
 | Build, test, or contribute to the fork | [Maintaining and contributing](Maintaining-and-Contributing) |
+| See how we've handled Harvest's open issues | [Harvest issue review](Harvest-Issue-Review) |
 
 ## Try it
 

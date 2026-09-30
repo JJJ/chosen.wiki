@@ -9,6 +9,7 @@
 - [Accessibility and keyboard](Accessibility-and-Keyboard)
 - [Browser support and troubleshooting](Browser-Support-and-Troubleshooting)
 - [Maintaining and contributing](Maintaining-and-Contributing)
+- [Harvest issue review](Harvest-Issue-Review)
 
 ---
 
