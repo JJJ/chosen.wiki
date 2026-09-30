@@ -6,8 +6,8 @@ The first sweep was a desk review. A `fixed-in-fork` entry records a fork change
 
 | Status | Issues |
 | --- | ---: |
-| [Fixed in the fork](#fixed-in-the-fork) | 91 |
-| [Already covered in the fork](#already-covered-in-the-fork) | 76 |
+| [Fixed in the fork](#fixed-in-the-fork) | 92 |
+| [Already covered in the fork](#already-covered-in-the-fork) | 75 |
 | [Still under investigation](#still-under-investigation) | 1 |
 | [Blocked by missing details or a test environment](#blocked-by-missing-details-or-a-test-environment) | 21 |
 | [Duplicate reports](#duplicate-reports) | 14 |
@@ -100,6 +100,7 @@ The first sweep was a desk review. A `fixed-in-fork` entry records a fork change
 | [#1011: Callback functions for no_results and no_results_clear](https://github.com/harvesthq/chosen/issues/1011) | No-results show and clear lifecycle notifications now expose the active query and message node across adapters. | [#190](https://github.com/JJJ/chosen/pull/190) |
 | [#1001: Add optional Select All / Deselect All to the UI for multi-select lists](https://github.com/harvesthq/chosen/issues/1001) | Opt-in Select all and Deselect all actions support filtered results, disabled options, selection limits, keyboard use, and custom text in both adapters. | [#148](https://github.com/JJJ/chosen/pull/148) |
 | [#994: More shortcut keys to allow for keyboard only selection deselection](https://github.com/harvesthq/chosen/issues/994) | Classic already supported the three shortcuts; Vanilla and React now match the applicable single-select keyboard behavior. | [#191](https://github.com/JJJ/chosen/pull/191) |
+| [#949: Prevent option selection on right click.](https://github.com/harvesthq/chosen/issues/949) | Secondary-button result presses were already ignored in classic Chosen. A secondary-button press no longer opens a closed control in any of the four editions. | [#201](https://github.com/JJJ/chosen/pull/201) |
 | [#943: More flexible no_results_text](https://github.com/harvesthq/chosen/issues/943) | Opt-in no_results_template places an escaped search term at {search} across all four editions. | [#192](https://github.com/JJJ/chosen/pull/192) |
 | [#652: Chosen does not work with autofocus attribute](https://github.com/harvesthq/chosen/issues/652) | Initializing Chosen on a focused select transfers focus to the generated control without opening the dropdown, preserving native autofocus behavior. | [#120](https://github.com/JJJ/chosen/pull/120) |
 | [#572: Request: Option to style multiple-select items by optgroup](https://github.com/harvesthq/chosen/issues/572) | Opt-in inherit_optgroup_classes copies source optgroup classes to selected multiple-choice chips across all four editions. | [#193](https://github.com/JJJ/chosen/pull/193) |
@@ -184,7 +185,6 @@ The first sweep was a desk review. A `fixed-in-fork` entry records a fork change
 | [#1480: Isolated scrolling annoying when chosen drop down crosses fold](https://github.com/harvesthq/chosen/issues/1480) | The dropdown can open upward when space below is insufficient. | — |
 | [#1473: Expand "Setup" section](https://github.com/harvesthq/chosen/issues/1473) | Setup and package instructions were expanded in the fork demo and wiki. | — |
 | [#1370: Dead lock when holding "TAB"](https://github.com/harvesthq/chosen/issues/1370) | Repeated Tab navigation passed through current Chosen controls and adjacent fields without deadlock. | — |
-| [#949: Prevent option selection on right click.](https://github.com/harvesthq/chosen/issues/949) | Right-clicking a result did not select it in current jQuery and Prototype browser fixtures. | — |
 | [#858: "Fuzzy" word search](https://github.com/harvesthq/chosen/issues/858) | The opt-in split_search_terms setting matches partial words in any order; search_contains can also match within a word. Both adapters have multi-term highlighting specs. | — |
 | [#800: Search by text and value](https://github.com/harvesthq/chosen/issues/800) | search_in_values opts into matching native option values. | — |
 | [#677: Search for multiple words](https://github.com/harvesthq/chosen/issues/677) | The opt-in split_search_terms setting matches all query terms in any order and highlights each match in both adapters; regression specs cover reversed-term searches. | — |
@@ -323,6 +323,7 @@ The original repository also has [49 open pull requests](https://github.com/harv
 | Upstream PR | Our assessment | Fork PR |
 | --- | --- | --- |
 | [#3112: support options with labels only](https://github.com/harvesthq/chosen/pull/3112) | Fixed: jQuery, Prototype, and Vanilla now show and search a label-only option while retaining its native value. React already accepts a structured `label` field. A follow-up preserves whitespace-only placeholders. | [#199](https://github.com/JJJ/chosen/pull/199), [#200](https://github.com/JJJ/chosen/pull/200) |
+| [#1583: Ignore context (right click) mousedown events](https://github.com/harvesthq/chosen/pull/1583) | Fixed: a secondary-button press no longer opens closed jQuery, Prototype, Vanilla, or React controls. Primary clicks and touch activation still work. Result selection was already guarded in the classic adapters. | [#201](https://github.com/JJJ/chosen/pull/201) |
 
 ## Corrections and updates
 
