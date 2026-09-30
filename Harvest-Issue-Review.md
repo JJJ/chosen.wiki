@@ -316,6 +316,14 @@ The first sweep was a desk review. A `fixed-in-fork` entry records a fork change
 | [#3058: placeholder](https://github.com/harvesthq/chosen/issues/3058) | Unfilled issue template; no placeholder problem described. | — |
 | [#2777: Keyboard Tab down and up until the end of twitch.](https://github.com/harvesthq/chosen/issues/2777) | No intelligible Chosen behavior or reproduction after clarification request. | — |
 
+## Harvest pull request follow-up
+
+The original repository also has [49 open pull requests](https://github.com/harvesthq/chosen/pulls). Their [review tracker](https://github.com/JJJ/chosen/blob/master/triage/upstream-pulls.json) records linked issues and our current disposition. At the start of this sweep, 27 had no explicit issue reference in their title or description, so they need their own review alongside the issue list.
+
+| Upstream PR | Our assessment | Fork PR |
+| --- | --- | --- |
+| [#3112: support options with labels only](https://github.com/harvesthq/chosen/pull/3112) | Fixed: jQuery, Prototype, and Vanilla now show and search a label-only option while retaining its native value. React already accepts a structured `label` field. | [#199](https://github.com/JJJ/chosen/pull/199) |
+
 ## Corrections and updates
 
 If an assessment is wrong or you can provide a reproduction for a blocked issue, [open an issue in the fork](https://github.com/JJJ/chosen/issues) with the Harvest issue link and current behavior. We maintain the source tracker alongside code and documentation changes.
