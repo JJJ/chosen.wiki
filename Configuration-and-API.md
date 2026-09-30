@@ -196,6 +196,19 @@ With an empty search, Command/Ctrl+A selects all and Command/Ctrl+Shift+A desele
 - `width`, `dropdown_width`, `dropdown_position`, `recalculate_width_on_update`, and `rtl`
 - `inherit_select_classes` and `inherit_option_classes`
 
+Set `inherit_optgroup_classes: true` to copy each selected option's parent
+`optgroup` classes to its chip in a multiple select. For example, give a Cars
+group `class="group-cars"` and a Bikes group `class="group-bikes"`, then style
+`.search-choice.group-cars` and `.search-choice.group-bikes` in your CSS. This
+does not change native values, option labels, or classes by default. React uses
+`inheritOptgroupClasses`; Vanilla uses the same snake-case option as classic
+Chosen. Try the [jQuery](https://jjj.github.io/chosen/#style-selected-by-optgroup),
+[Prototype](https://jjj.github.io/chosen/index.proto.html#style-selected-by-optgroup),
+[Vanilla](https://jjj.github.io/chosen/native.html#style-selected-by-optgroup), or
+[React](https://jjj.github.io/chosen/react.html#style-selected-by-optgroup) demo.
+
+![Selected chips styled by their optgroup classes](images/chosen-optgroup-chips.png)
+
 Use `no_results_template: "No match for {search}."` when a translation needs the
 search term inside or at the beginning of the message. The optional template
 overrides `no_results_text`; leaving out `{search}` omits the term. Both the
