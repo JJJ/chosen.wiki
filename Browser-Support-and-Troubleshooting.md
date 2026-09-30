@@ -67,6 +67,14 @@ When reporting a mobile bug, include:
 - A reduced page or repository
 - Exact tap, focus, keyboard, and scrolling steps
 
+## Native required-field messages
+
+Keep `required` on the native `<select>` so browser constraint validation remains authoritative. When `reportValidity()` reports an invalid value, Chosen temporarily aligns the native select with its visible control. It restores the select's original inline styles after a valid choice, form reset, or teardown. This applies to jQuery, Prototype, Vanilla, and React.
+
+Use the [Validation Styling demo](https://jjj.github.io/chosen/#validation-styling) to try the Check validity buttons. The screenshot shows Chrome's native required-field message beside the single-select control; popup wording and appearance vary by browser.
+
+![Chrome required-field message beside the Chosen control](images/chosen-validation-tooltip.png)
+
 ## Search or focus changed after a library upgrade
 
 Reproduce with the same markup against the [current demo](https://jjj.github.io/chosen/). Check for application handlers that move focus during Chosen’s `change` event, stale copied markup, and CSS targeting old generated structure.
