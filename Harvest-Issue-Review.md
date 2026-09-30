@@ -135,7 +135,7 @@ The first sweep was a desk review. A `fixed-in-fork` entry records a fork change
 | [#3052: Add new item without closing dropdown](https://github.com/harvesthq/chosen/issues/3052) | A browser probe added a native option and triggered chosen:updated while the dropdown was open; both adapters kept it open, rendered the new option, and retained search focus. | — |
 | [#3037: Enhance AbstractChosen.prototype.search_string_match for self define filter logic](https://github.com/harvesthq/chosen/issues/3037) | Opt-in search_matcher callback provides custom result filtering (#155). | — |
 | [#3031: Dropdown is closing immediately when used inside Shadow DOM](https://github.com/harvesthq/chosen/issues/3031) | A select inside an open Shadow DOM kept its dropdown open after clicking in Chrome. | — |
-| [#3021: chosen fails when regenerating <select> contents](https://github.com/harvesthq/chosen/issues/3021) | Replacing options in the same select and triggering chosen:updated works repeatedly; replacing the select node requires initializing Chosen on the new node. | — |
+| [#3021: chosen fails when regenerating &lt;select&gt; contents](https://github.com/harvesthq/chosen/issues/3021) | Replacing options in the same select and triggering chosen:updated works repeatedly; replacing the select node requires initializing Chosen on the new node. | — |
 | [#3017: chosen inside a disabled fieldset](https://github.com/harvesthq/chosen/issues/3017) | Both adapters treat selects inside disabled fieldsets as disabled and refresh that state on chosen:updated. | — |
 | [#2999: Uncaught TypeError: this.form_field_label is not a function - can't search and select options](https://github.com/harvesthq/chosen/issues/2999) | Current label handling uses an element reference and never calls form_field_label as a function. | — |
 | [#2994: Scroll forced reset when clicked on chosen select(without search), placed inside scrolling container.](https://github.com/harvesthq/chosen/issues/2994) | A real pointer click on a search-disabled Chosen inside a horizontally scrolled container preserved scrollLeft in both adapters. | — |
@@ -156,7 +156,7 @@ The first sweep was a desk review. A `fixed-in-fork` entry records a fork change
 | [#2814: Removing the focus by not allowing multi-field typing](https://github.com/harvesthq/chosen/issues/2814) | Clicking the multiple-select control focused its search field in a current browser fixture. | — |
 | [#2807: Include scss files in npm module](https://github.com/harvesthq/chosen/issues/2807) | The package exports and ships Sass sources. | — |
 | [#2799: Performance in case of multiple chosen dropdowns](https://github.com/harvesthq/chosen/issues/2799) | Current Chrome fixture initialized 100 selects with 5 options in 36ms (jQuery) and 45ms (Prototype), and 700 selects with 22 options in 794ms and 1049ms respectively. This does not guarantee the same result on every integration or device. | — |
-| [#2790: Focus events for chosen do not fire (even on chosen <a/> element)](https://github.com/harvesthq/chosen/issues/2790) | The current single-select control emitted focus in a browser fixture. | — |
+| [#2790: Focus events for chosen do not fire (even on chosen &lt;a/&gt; element)](https://github.com/harvesthq/chosen/issues/2790) | The current single-select control emitted focus in a browser fixture. | — |
 | [#2782: multiselect feature](https://github.com/harvesthq/chosen/issues/2782) | Opt-in displayed-choice limit with expandable summary is implemented (#157). | — |
 | [#2755: Chosen not showing 1000 or more records](https://github.com/harvesthq/chosen/issues/2755) | A current browser fixture with 1,200 native options rendered 1,200 result rows. | — |
 | [#2752: Missing Documentation: `group_search` option](https://github.com/harvesthq/chosen/issues/2752) | group_search is documented on the Options/API page. | — |
@@ -188,7 +188,7 @@ The first sweep was a desk review. A `fixed-in-fork` entry records a fork change
 | [#858: "Fuzzy" word search](https://github.com/harvesthq/chosen/issues/858) | The opt-in split_search_terms setting matches partial words in any order; search_contains can also match within a word. Both adapters have multi-term highlighting specs. | — |
 | [#800: Search by text and value](https://github.com/harvesthq/chosen/issues/800) | search_in_values opts into matching native option values. | — |
 | [#677: Search for multiple words](https://github.com/harvesthq/chosen/issues/677) | The opt-in split_search_terms setting matches all query terms in any order and highlights each match in both adapters; regression specs cover reversed-term searches. | — |
-| [#495: Do not use <abbr> tag](https://github.com/harvesthq/chosen/issues/495) | The clear control no longer uses an abbr element. | — |
+| [#495: Do not use &lt;abbr&gt; tag](https://github.com/harvesthq/chosen/issues/495) | The clear control no longer uses an abbr element. | — |
 | [#323: Make the optgroup labels clickable](https://github.com/harvesthq/chosen/issues/323) | The select-by-group attribute makes multiple-select optgroup labels selectable. | — |
 | [#155: Dropdown at the bottom of the page breaks layout](https://github.com/harvesthq/chosen/issues/155) | The fork positions the dropdown upward when needed and keeps closed dropdowns from affecting page layout. | — |
 | [#5: Req: Including non-specified values](https://github.com/harvesthq/chosen/issues/5) | Opt-in create_option appends a new native option, preserving the select as the submitted-value source. | — |
@@ -262,7 +262,7 @@ The first sweep was a desk review. A `fixed-in-fork` entry records a fork change
 | [#3093: How to stopPropagation on click open select chosen ?](https://github.com/harvesthq/chosen/issues/3093) | Event propagation in the surrounding application container is an integration question. | — |
 | [#3088: How to change chosen textbox background color](https://github.com/harvesthq/chosen/issues/3088) | Textbox background color is an application CSS customization. | — |
 | [#3086: bootstrap 4](https://github.com/harvesthq/chosen/issues/3086) | Bootstrap 4 integration request has no isolated Chosen defect or design contract. | — |
-| [#3081: filter <optgroup > using jquery](https://github.com/harvesthq/chosen/issues/3081) | Filter native optgroups/options in application code, then trigger chosen:updated. | — |
+| [#3081: filter &lt;optgroup&gt; using jquery](https://github.com/harvesthq/chosen/issues/3081) | Filter native optgroups/options in application code, then trigger chosen:updated. | — |
 | [#3077: How not to show Drop down on focus](https://github.com/harvesthq/chosen/issues/3077) | Asks how to avoid opening on focus; use the documented focus/label behavior setting. | — |
 | [#3070: Cannot find module './chosen-sprite.png'](https://github.com/harvesthq/chosen/issues/3070) | Rails asset-pipeline packaging of chosen-js is separate from the fork package; upstream discussion explains asset location. | — |
 | [#3043: Chosen All Option](https://github.com/harvesthq/chosen/issues/3043) | An application-specific All sentinel option needs application selection logic; separate opt-in Select all action exists. | — |
@@ -279,7 +279,7 @@ The first sweep was a desk review. A `fixed-in-fork` entry records a fork change
 | [#2786: how to differentiate option groups by color](https://github.com/harvesthq/chosen/issues/2786) | Coloring groups and options is an application CSS customization. | — |
 | [#2731: .trigger("chosen:updated") does not right to selected the option that i give](https://github.com/harvesthq/chosen/issues/2731) | AJAX code mutates linked selects; supplied discussion resolves it with native selection and chosen:updated. | — |
 | [#2706: The width of the container is a bit small.](https://github.com/harvesthq/chosen/issues/2706) | The report only shows a manual 5px width increase, without a clipping fixture. Use Chosen's width or dropdown_width option for a specific layout. | — |
-| [#2125: How to use Default Text Support with valid HTML?](https://github.com/harvesthq/chosen/issues/2125) | Use a valid empty option with a label attribute, such as <option value="" label=" "></option>; Chosen treats it as the placeholder entry. | — |
+| [#2125: How to use Default Text Support with valid HTML?](https://github.com/harvesthq/chosen/issues/2125) | An empty first option with an empty value and whitespace-only label remains a placeholder. Regression coverage accompanies label-only option support. | [#200](https://github.com/JJJ/chosen/pull/200) |
 | [#1428: Inheriting events from original element?](https://github.com/harvesthq/chosen/issues/1428) | Native blur events on the hidden select are not forwarded; use Chosen lifecycle events on the select. | — |
 | [#918: Multi Select Box Style Issue - Show Options in one line](https://github.com/harvesthq/chosen/issues/918) | Single-row selected-chip presentation is a CSS/layout choice; the fork also offers an opt-in displayed-choice limit. | — |
 
@@ -322,7 +322,7 @@ The original repository also has [49 open pull requests](https://github.com/harv
 
 | Upstream PR | Our assessment | Fork PR |
 | --- | --- | --- |
-| [#3112: support options with labels only](https://github.com/harvesthq/chosen/pull/3112) | Fixed: jQuery, Prototype, and Vanilla now show and search a label-only option while retaining its native value. React already accepts a structured `label` field. | [#199](https://github.com/JJJ/chosen/pull/199) |
+| [#3112: support options with labels only](https://github.com/harvesthq/chosen/pull/3112) | Fixed: jQuery, Prototype, and Vanilla now show and search a label-only option while retaining its native value. React already accepts a structured `label` field. A follow-up preserves whitespace-only placeholders. | [#199](https://github.com/JJJ/chosen/pull/199), [#200](https://github.com/JJJ/chosen/pull/200) |
 
 ## Corrections and updates
 

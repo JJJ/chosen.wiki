@@ -328,7 +328,8 @@ Chosen displays native `<option>` text as plain text. When the option has no
 text, it uses the `label` attribute instead, so an option such as
 `<option value="kodiak" label="Kodiak Bear"></option>` appears as “Kodiak Bear”
 and still submits `kodiak`. Text keeps precedence when both are present.
-React uses the equivalent `{ value: 'kodiak', label: 'Kodiak Bear' }` option data.
+An empty value with a whitespace-only label remains a placeholder. React uses
+the equivalent `{ value: 'kodiak', label: 'Kodiak Bear' }` option data.
 Nested HTML inside an option is not copied into result rows or selected choices. `no_results_text` and
 `create_option_text`, including their `data-*` overrides, are also plain text;
 HTML markup in those labels appears literally.
