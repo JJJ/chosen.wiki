@@ -47,13 +47,16 @@ Chosen supports opening upward when there is not enough viewport room, but it do
 
 ## Mobile behavior
 
-The maintained fork initializes on mobile browsers. Its single and multiple pickers use an anchored dropdown, which can open upward near the bottom of the viewport. The Prototype and jQuery adapters have phone-sized WebKit tests for tapping a single select, searching, and selecting an option; the Prototype tap behavior was corrected in [PR #183](https://github.com/JJJ/chosen/pull/183).
+The maintained fork initializes on mobile browsers. By default, its single and multiple pickers use an anchored dropdown, which can open upward near the bottom of the viewport. Set `mobile_fullscreen: true` to use the visible viewport on touch screens up to 600px wide. The opt-in view follows viewport changes as the keyboard opens, lets results scroll, and adds a Close button. React uses `mobileFullscreen`. The Prototype and jQuery adapters have phone-sized WebKit tests for tapping a single select, searching, and selecting an option; the Prototype tap behavior was corrected in [PR #183](https://github.com/JJJ/chosen/pull/183).
 
 ![Prototype single select open in a phone-sized WebKit viewport](images/chosen-phone-single.png)
+
+![Opt-in full-screen project picker in a phone-sized WebKit viewport](images/chosen-mobile-fullscreen.png)
 
 Chosen keeps search input text at least 16px on touch devices to avoid iPhone Safari's automatic focus zoom. The rest of the control keeps its configured font size, and users can still zoom the page normally. The screenshot uses the touch sizing from PR #184.
 
 This screenshot comes from a desktop WebKit phone-size test, which does not show the iOS on-screen keyboard. The 16px search input was also tested on a physical iPhone in Safari and stopped the focus zoom observed before the change.
+The full-screen screenshot also comes from emulated phone-sized WebKit and does not show the physical on-screen keyboard.
 
 When reporting a mobile bug, include:
 

@@ -209,7 +209,7 @@ Try it in the [jQuery](https://jjj.github.io/chosen/#shift-range-selection),
 - `placeholder_text` as a shared fallback for either select type
 - `no_results_text`, `no_results_template`, and `results_count_text`
 - `display_selected_value` and `include_group_label_in_selected`
-- `width`, `dropdown_width`, `dropdown_position`, `recalculate_width_on_update`, and `rtl`
+- `width`, `dropdown_width`, `dropdown_position`, `mobile_fullscreen`, `recalculate_width_on_update`, and `rtl`
 - `inherit_select_classes`, `inherit_option_classes`, and `inherit_optgroup_classes`
 
 Set `placeholder_text_multiple_selected: "Add another..."` to show a hint in
@@ -256,6 +256,20 @@ wider value for long result labels, `max-content` for intrinsic sizing, or
 treatment. Right-to-left dropdowns align to the control's right edge.
 
 ![Control width after adding a longer option](images/chosen-width-update.png)
+
+Set `mobile_fullscreen: true` to give a picker the visible viewport on touch
+screens up to 600px wide. It includes a Close button, lets the results scroll,
+and follows the on-screen keyboard. Wider screens keep the anchored dropdown.
+The setting defaults to `false`; the original select still supplies the form
+value and events. React uses `mobileFullscreen`. You can also use
+`data-mobile-fullscreen="true"` on a classic or Vanilla source select.
+
+Try the [jQuery](https://jjj.github.io/chosen/#mobile-fullscreen),
+[Prototype](https://jjj.github.io/chosen/index.proto.html#mobile-fullscreen),
+[Vanilla](https://jjj.github.io/chosen/native.html#mobile-fullscreen), or
+[React](https://jjj.github.io/chosen/react.html#mobile-fullscreen) demo.
+
+![Full-screen Chosen project picker in a phone-sized WebKit viewport](images/chosen-mobile-fullscreen.png)
 
 Placeholder precedence is `data-placeholder`, native `placeholder`, the
 type-specific option, the shared `placeholder_text` option, then Chosen's
