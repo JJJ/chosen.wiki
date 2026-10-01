@@ -77,6 +77,7 @@ by the select's attributes:
 
 - `disable_search` and `disable_search_threshold`
 - `search_contains`, `search_in_values`, and `case_sensitive_search`
+- `search_word_boundary` for locale-specific word starts while keeping built-in highlighting
 - `highlight_prefix_matches` to prefer a visible label-prefix match for keyboard selection during contains searches
 - `split_search_terms` and `enable_split_word_search`
 - `min_search_length`, `max_search_length`, and `search_delay`
@@ -100,6 +101,25 @@ because the callback returns no match position. `min_search_length` hides
 results until enough text is entered, while `search_delay` waits before
 updating results. `max_search_length` limits the text passed into matching,
 without limiting what the user can type.
+
+JavaScript's default word boundary can split a name after an accented letter.
+Use a trusted regular-expression source for the letters in your options:
+
+```js
+$(".chosen-select").chosen({
+  search_word_boundary: "^|[^A-Za-zÆØÅæøå]"
+});
+```
+
+With this opt-in setting, “Møl” finds “Frank Møller”, while “ller” does not.
+The default remains `^|\\s|\\b` in a JavaScript string; `search_contains: true`
+bypasses the boundary setting. React uses `searchWordBoundary`. Try the
+[jQuery](https://jjj.github.io/chosen/#search-recipes),
+[Prototype](https://jjj.github.io/chosen/index.proto.html#search-recipes),
+[Vanilla](https://jjj.github.io/chosen/native.html#custom-word-boundaries), or
+[React](https://jjj.github.io/chosen/react.html#custom-word-boundaries) example.
+
+![Searching for an accented name with a custom word boundary](images/chosen-word-boundary-search.png)
 
 For punctuation-prefixed values, combine `enable_split_word_search: false`
 with `search_contains: true` to match only from the start of an option. A query
