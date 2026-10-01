@@ -350,6 +350,11 @@ text, it uses the `label` attribute instead, so an option such as
 and still submits `kodiak`. Text keeps precedence when both are present.
 An empty value with a whitespace-only label remains a placeholder. React uses
 the equivalent `{ value: 'kodiak', label: 'Kodiak Bear' }` option data.
+For a blank first choice, write `<option value=""></option>`. Text content such
+as `&nbsp;` or `&ensp;` is whitespace, not a null value. If `value` is omitted,
+the browser derives it from that text, and Chosen preserves the native value.
+This differs from a whitespace-only `label` attribute on an otherwise empty
+option, where there is no text content or value to select.
 Nested HTML inside an option is not copied into result rows or selected choices. `no_results_text` and
 `create_option_text`, including their `data-*` overrides, are also plain text;
 HTML markup in those labels appears literally.

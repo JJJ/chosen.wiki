@@ -206,7 +206,6 @@ The first sweep was a desk review. A `fixed-in-fork` entry records a fork change
 | --- | --- | --- |
 | [#3159: Stopped working on mobile devices.](https://github.com/harvesthq/chosen/issues/3159) | Mobile failure report has no reproduction steps or browser details. | — |
 | [#3151: multiple dropdown does not work in H5](https://github.com/harvesthq/chosen/issues/3151) | The report says H5 and reload but omits the device/browser and a failing select fixture. Needs a reproducible environment. | — |
-| [#3149: Null Option is being showed as $nbsp;](https://github.com/harvesthq/chosen/issues/3149) | The report does not include option markup, an expected value, or a reproduction that distinguishes an HTML entity from option text. | — |
 | [#3135: Chrome Update 105.0.5195.102 seems to have broken chosen](https://github.com/harvesthq/chosen/issues/3135) | The Chrome 105 report omits code or steps for the claimed native/Chosen desync; current adapter tests cover value synchronization. | — |
 | [#3099: Drop down size](https://github.com/harvesthq/chosen/issues/3099) | Third-party intranet screenshot only; no runnable case, version, or accessible reproduction. | — |
 | [#3065: Strange Chosen-Select Behavior](https://github.com/harvesthq/chosen/issues/3065) | The report uses an external contenteditable/textarea key handler but omits a reproducible event sequence. | — |
@@ -248,6 +247,7 @@ The first sweep was a desk review. A `fixed-in-fork` entry records a fork change
 
 | Upstream issue | Our assessment | Fork PR |
 | --- | --- | --- |
+| [#3149: Null Option is being showed as $nbsp;](https://github.com/harvesthq/chosen/issues/3149) | Current Chromium fixtures in jQuery and Prototype treat nonbreaking and en spaces identically, preserving the native option value. Use `<option value=""></option>` for a blank placeholder. The report omitted the generated markup, so no Chosen-specific difference was reproduced. | [#212](https://github.com/JJJ/chosen/pull/212) |
 | [#3140: HTML in options](https://github.com/harvesthq/chosen/issues/3140) | Nested HTML inside native option elements is outside the native select text contract; use text or application markup outside Chosen. | — |
 | [#3131: JQuery Chosen Drop Down - Overlaps](https://github.com/harvesthq/chosen/issues/3131) | Reported overlap uses application z-index and old .chzn-container styling; no isolated Chosen defect. | — |
 | [#3130: [BUG] Doesn't work in WordPress! How to make it work?](https://github.com/harvesthq/chosen/issues/3130) | Chosen is a JavaScript plugin, not a WordPress plugin; the report asks for WordPress setup help. | — |
