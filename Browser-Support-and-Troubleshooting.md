@@ -108,6 +108,17 @@ character there. This reproduces with `@` from a contenteditable element in
 Chromium and WebKit. Call `event.preventDefault()` for the application shortcut
 before triggering `chosen:open` so the character is not inserted.
 
+## Options do not refresh after an AJAX response
+
+Update the original select's `<option>` elements and selected value, then
+trigger `chosen:updated` on that same select. Use
+`$(select).trigger('chosen:updated')` with jQuery or
+`select.fire('chosen:updated')` with Prototype. If the response replaces the
+select node, destroy Chosen on the old select first, then initialize Chosen on
+the new node. The old generated control sits beside the select and remains
+otherwise. Two successive native option
+replacements and updates worked in both editions under Chromium and WebKit.
+
 ## Search or focus changed after a library upgrade
 
 Reproduce with the same markup against the [current demo](https://jjj.github.io/chosen/). Check for application handlers that move focus during Chosen’s `change` event, stale copied markup, and CSS targeting old generated structure.
