@@ -100,6 +100,14 @@ Prototype under Chromium and WebKit with a UTF-8 page. If the control shows
 initializes and check the page or server response encoding. Chosen cannot
 reconstruct letters after the browser has replaced invalid source bytes.
 
+## A shortcut character appears in search
+
+If a keyboard handler in another editable element triggers `chosen:open`,
+Chosen focuses its search input. The browser may then insert the same keypress
+character there. This reproduces with `@` from a contenteditable element in
+Chromium and WebKit. Call `event.preventDefault()` for the application shortcut
+before triggering `chosen:open` so the character is not inserted.
+
 ## Search or focus changed after a library upgrade
 
 Reproduce with the same markup against the [current demo](https://jjj.github.io/chosen/). Check for application handlers that move focus during Chosen’s `change` event, stale copied markup, and CSS targeting old generated structure.
