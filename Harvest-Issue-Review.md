@@ -197,7 +197,7 @@ The first sweep was a desk review. A `fixed-in-fork` entry records a fork change
 
 | Upstream issue | Our assessment | Fork PR |
 | --- | --- | --- |
-| [#79: Fetch From Remote Data Source](https://github.com/harvesthq/chosen/issues/79) | Consider remote option population while keeping the native select authoritative. | — |
+| [#79: Fetch From Remote Data Source](https://github.com/harvesthq/chosen/issues/79) | A [four-edition select-backed recipe](Remote-Search-Integration) demonstrates bounded async results and selected-value retention. A built-in remote API and virtualization remain open design questions. | [#209](https://github.com/JJJ/chosen/pull/209) |
 
 ## Blocked by missing details or a test environment
 
