@@ -75,6 +75,22 @@ Use the [Validation Styling demo](https://jjj.github.io/chosen/#validation-styli
 
 ![Chrome required-field message beside the Chosen control](images/chosen-validation-tooltip.png)
 
+## Content Security Policy
+
+Chosen can initialize under `script-src 'self'` and `style-src 'self'` without
+`unsafe-inline`. Load Chosen's stylesheet, library script, and your own
+initialization script from allowed external URLs. If the browser reports a
+blocked **inline script**, that application script did not run; move it to an
+allowed external file or give it a nonce or hash permitted by your policy.
+
+Harvest [#3146](https://github.com/harvesthq/chosen/issues/3146) also exposed
+one Chosen-generated inline width attribute on the classic multiple-select
+search input. The fork removed it because `chosen.css` already supplies the
+initial width. Runtime property updates still size controls. Strict-policy
+browser checks cover jQuery, Prototype, Vanilla, and React in Chromium and
+WebKit. See the [CSP integration guide](https://github.com/JJJ/chosen/blob/master/docs/csp.md)
+for a policy and initialization example.
+
 ## Search or focus changed after a library upgrade
 
 Reproduce with the same markup against the [current demo](https://jjj.github.io/chosen/). Check for application handlers that move focus during Chosen’s `change` event, stale copied markup, and CSS targeting old generated structure.
