@@ -91,6 +91,15 @@ browser checks cover jQuery, Prototype, Vanilla, and React in Chromium and
 WebKit. See the [CSP integration guide](https://github.com/JJJ/chosen/blob/master/docs/csp.md)
 for a policy and initialization example.
 
+## Replacement characters in option text
+
+Chosen displays the browser's decoded native `<option>` text. Cyrillic options
+such as “Привет” and “Київ” rendered and searched correctly in jQuery and
+Prototype under Chromium and WebKit with a UTF-8 page. If the control shows
+`�` characters, inspect the original select's option text before Chosen
+initializes and check the page or server response encoding. Chosen cannot
+reconstruct letters after the browser has replaced invalid source bytes.
+
 ## Search or focus changed after a library upgrade
 
 Reproduce with the same markup against the [current demo](https://jjj.github.io/chosen/). Check for application handlers that move focus during Chosen’s `change` event, stale copied markup, and CSS targeting old generated structure.
