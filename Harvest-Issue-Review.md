@@ -6,12 +6,11 @@ The first sweep was a desk review. A `fixed-in-fork` entry records a fork change
 
 | Status | Issues |
 | --- | ---: |
-| [Fixed in the fork](#fixed-in-the-fork) | 92 |
+| [Fixed in the fork](#fixed-in-the-fork) | 94 |
 | [Already covered in the fork](#already-covered-in-the-fork) | 75 |
-| [Still under investigation](#still-under-investigation) | 1 |
-| [Blocked by missing details or a test environment](#blocked-by-missing-details-or-a-test-environment) | 21 |
+| [Blocked by missing details or a test environment](#blocked-by-missing-details-or-a-test-environment) | 16 |
 | [Duplicate reports](#duplicate-reports) | 14 |
-| [Support and integration questions](#support-and-integration-questions) | 34 |
+| [Support and integration questions](#support-and-integration-questions) | 38 |
 | [Declined for this fork](#declined-for-this-fork) | 18 |
 | [Invalid or empty reports](#invalid-or-empty-reports) | 5 |
 | **Total** | **260** |
@@ -20,6 +19,7 @@ The first sweep was a desk review. A `fixed-in-fork` entry records a fork change
 
 | Upstream issue | Our assessment | Fork PR |
 | --- | --- | --- |
+| [#79: Fetch From Remote Data Source](https://github.com/harvesthq/chosen/issues/79) | A [four-edition select-backed integration](Remote-Search-Integration) now uses an opt-in package API for bounded async pages, stale-response handling, and selected-value retention. Pre-populated select virtualization remains separate. | [#209](https://github.com/JJJ/chosen/pull/209), [#216](https://github.com/JJJ/chosen/pull/216) |
 | [#3146: Content Security Policy](https://github.com/harvesthq/chosen/issues/3146) | Strict-policy browser fixtures found one Chosen-generated inline width attribute. The fork removes it; all four editions now pass CSP checks in Chromium and WebKit when initialization runs from an allowed external script. The reported blocked inline application script needs an external file or policy-approved nonce. | [#211](https://github.com/JJJ/chosen/pull/211) |
 | [#3143: Unable to preventDefault inside passive event listener invocation.](https://github.com/harvesthq/chosen/issues/3143) | Both adapters now skip preventDefault for explicitly noncancelable wheel events and retain it for cancelable events. | [#115](https://github.com/JJJ/chosen/pull/115) |
 | [#3133: Use `placeholder` attribute on input elements for placeholder text (instead of `value` attribute)](https://github.com/harvesthq/chosen/issues/3133) | Multiple search inputs now expose placeholder text only through the standard placeholder attribute. | — |
@@ -193,12 +193,6 @@ The first sweep was a desk review. A `fixed-in-fork` entry records a fork change
 | [#323: Make the optgroup labels clickable](https://github.com/harvesthq/chosen/issues/323) | The select-by-group attribute makes multiple-select optgroup labels selectable. | — |
 | [#155: Dropdown at the bottom of the page breaks layout](https://github.com/harvesthq/chosen/issues/155) | The fork positions the dropdown upward when needed and keeps closed dropdowns from affecting page layout. | — |
 | [#5: Req: Including non-specified values](https://github.com/harvesthq/chosen/issues/5) | Opt-in create_option appends a new native option, preserving the select as the submitted-value source. | — |
-
-## Still under investigation
-
-| Upstream issue | Our assessment | Fork PR |
-| --- | --- | --- |
-| [#79: Fetch From Remote Data Source](https://github.com/harvesthq/chosen/issues/79) | A [four-edition select-backed recipe](Remote-Search-Integration) demonstrates bounded async results and selected-value retention. A built-in remote API and virtualization remain open design questions. | [#209](https://github.com/JJJ/chosen/pull/209) |
 
 ## Blocked by missing details or a test environment
 
