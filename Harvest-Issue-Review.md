@@ -2,13 +2,13 @@
 
 This is the JJJ/chosen fork's public review of the **260 issues open in [Harvest Chosen](https://github.com/harvesthq/chosen/issues) on September 30, 2026**. It records what the fork has fixed, already covers, is still investigating, or has chosen not to pursue. These are our assessments, not changes to Harvest's issue state. The [review method and status definitions](https://github.com/JJJ/chosen/blob/master/triage/README.md) and [machine-readable tracker](https://github.com/JJJ/chosen/blob/master/triage/upstream-issues.json) are in the repository.
 
-The first sweep was a desk review. A `fixed-in-fork` entry records a fork change; a `covered-in-fork` entry is an assessment of current behavior. Neither status means that every upstream reproduction has been retested on every browser. A `candidate` is worth investigating, not a promised feature.
+The latest blocked-issue review is recorded in [PR #217](https://github.com/JJJ/chosen/pull/217). The first sweep was a desk review. A `fixed-in-fork` entry records a fork change; a `covered-in-fork` entry is an assessment of current behavior. Neither status means that every upstream reproduction has been retested on every browser. A `candidate` is worth investigating, not a promised feature.
 
 | Status | Issues |
 | --- | ---: |
 | [Fixed in the fork](#fixed-in-the-fork) | 94 |
-| [Already covered in the fork](#already-covered-in-the-fork) | 75 |
-| [Blocked by missing details or a test environment](#blocked-by-missing-details-or-a-test-environment) | 16 |
+| [Already covered in the fork](#already-covered-in-the-fork) | 78 |
+| [Blocked by missing details or a test environment](#blocked-by-missing-details-or-a-test-environment) | 13 |
 | [Duplicate reports](#duplicate-reports) | 14 |
 | [Support and integration questions](#support-and-integration-questions) | 38 |
 | [Declined for this fork](#declined-for-this-fork) | 18 |
@@ -134,6 +134,7 @@ The first sweep was a desk review. A `fixed-in-fork` entry records a fork change
 | [#3084: Need a alert in case of Required=true](https://github.com/harvesthq/chosen/issues/3084) | A required native select blocks form submission and shows the browser validation message beside the visible control across all four editions. Application-specific error styling remains a separate choice. | [#206](https://github.com/JJJ/chosen/pull/206) |
 | [#3062: querySelectorAll('.search-choice') returns deselected search choice](https://github.com/harvesthq/chosen/issues/3062) | After deselection, the option is unselected and querySelectorAll finds no search-choice node. | — |
 | [#3057: select move last option](https://github.com/harvesthq/chosen/issues/3057) | The current fork with jQuery 1.12.4 retained native option order. | — |
+| [#3055: Icons don't work correctly](https://github.com/harvesthq/chosen/issues/3055) | Current choice-close icons are embedded SVGs with an explicit 15px size. They remained visible in current Chrome at standard and retina pixel ratios; the historical Chrome 74/Windows 10 screenshot was not reproduced. | — |
 | [#3052: Add new item without closing dropdown](https://github.com/harvesthq/chosen/issues/3052) | A browser probe added a native option and triggered chosen:updated while the dropdown was open; both adapters kept it open, rendered the new option, and retained search focus. | — |
 | [#3037: Enhance AbstractChosen.prototype.search_string_match for self define filter logic](https://github.com/harvesthq/chosen/issues/3037) | Opt-in search_matcher callback provides custom result filtering (#155). | — |
 | [#3031: Dropdown is closing immediately when used inside Shadow DOM](https://github.com/harvesthq/chosen/issues/3031) | A select inside an open Shadow DOM kept its dropdown open after clicking in Chrome. | — |
@@ -148,6 +149,7 @@ The first sweep was a desk review. A `fixed-in-fork` entry records a fork change
 | [#2955: "wheel" event propagates in Firefox](https://github.com/harvesthq/chosen/issues/2955) | Wheel propagation and delta handling were corrected in #115 and #118. | — |
 | [#2941: [Suggestion] Drop support for bower](https://github.com/harvesthq/chosen/issues/2941) | This fork publishes through npm and no longer maintains the separate Bower package workflow. | — |
 | [#2937: Feature request / bug fix / general assistance](https://github.com/harvesthq/chosen/issues/2937) | The opt-in inherit_select_classes setting copies source-select classes to the Chosen container on initialization and chosen:updated, with both adapter specs; integrations changing classes can trigger chosen:updated. | — |
+| [#2932: chosen-sprite.png doesn't display](https://github.com/harvesthq/chosen/issues/2932) | The fork no longer requests `chosen-sprite.png`; its dropdown icon is embedded SVG. The icon remained visible before and after reload in current Chrome mobile emulation. | — |
 | [#2929: Change event not fired if there is only one result](https://github.com/harvesthq/chosen/issues/2929) | Selecting a filtered single result emitted one native change event in current browser fixtures for both adapters. | — |
 | [#2891: Documentation: What need be added where?](https://github.com/harvesthq/chosen/issues/2891) | The fork README lists the distributed jQuery, Prototype, and CSS files and includes npm and Composer installation commands. | — |
 | [#2852: Width doesn't adapt to font size](https://github.com/harvesthq/chosen/issues/2852) | The opt-in dropdown_width: max-content expanded a 24px-font menu for the longest option in current browser fixtures for both adapters. | — |
@@ -160,6 +162,7 @@ The first sweep was a desk review. A `fixed-in-fork` entry records a fork change
 | [#2799: Performance in case of multiple chosen dropdowns](https://github.com/harvesthq/chosen/issues/2799) | Current Chrome fixture initialized 100 selects with 5 options in 36ms (jQuery) and 45ms (Prototype), and 700 selects with 22 options in 794ms and 1049ms respectively. This does not guarantee the same result on every integration or device. | — |
 | [#2790: Focus events for chosen do not fire (even on chosen &lt;a/&gt; element)](https://github.com/harvesthq/chosen/issues/2790) | The current single-select control emitted focus in a browser fixture. | — |
 | [#2782: multiselect feature](https://github.com/harvesthq/chosen/issues/2782) | Opt-in displayed-choice limit with expandable summary is implemented (#157). | — |
+| [#2778: new functionality](https://github.com/harvesthq/chosen/issues/2778) | The linked example asks for alternate keywords without changing the visible option label. The fork supports this through `data-search-text` on options and `searchText` in React; adapter tests cover matching while preserving the label. | — |
 | [#2755: Chosen not showing 1000 or more records](https://github.com/harvesthq/chosen/issues/2755) | A current browser fixture with 1,200 native options rendered 1,200 result rows. | — |
 | [#2752: Missing Documentation: `group_search` option](https://github.com/harvesthq/chosen/issues/2752) | group_search is documented on the Options/API page. | — |
 | [#2657: Auto-publish GitHub site from package script.](https://github.com/harvesthq/chosen/issues/2657) | GitHub Pages already auto-publishes master/docs after merges; the latest build tracked merged master. CI and release checks now reject stale generated dist/docs assets, and the release guide requires the release commit on master. | [#177](https://github.com/JJJ/chosen/pull/177) |
@@ -202,18 +205,15 @@ The first sweep was a desk review. A `fixed-in-fork` entry records a fork change
 | [#3151: multiple dropdown does not work in H5](https://github.com/harvesthq/chosen/issues/3151) | In current iPhone 13 WebKit emulation, the multiple select rendered before and after reload, opened, and submitted a choice. The report's “H5” environment and failing select fixture remain unspecified, so a device-specific failure cannot be assessed. | — |
 | [#3135: Chrome Update 105.0.5195.102 seems to have broken chosen](https://github.com/harvesthq/chosen/issues/3135) | The Chrome 105 report omits code or steps for the claimed native/Chosen desync; current adapter tests cover value synchronization. | — |
 | [#3099: Drop down size](https://github.com/harvesthq/chosen/issues/3099) | Third-party intranet screenshot only; no runnable case, version, or accessible reproduction. | — |
-| [#3055: Icons don't work correctly](https://github.com/harvesthq/chosen/issues/3055) | Old icon screenshot URL and no current asset path or runnable case; cannot identify a fork defect. | — |
 | [#3041: v.1.8.7 - border of other chosen list is appearing if we make any chosen dropdown disabled. I am using IE 11 browser.](https://github.com/harvesthq/chosen/issues/3041) | IE11-only visual report; no supported IE11 test environment. | — |
 | [#3019: Dropdown issue in IE](https://github.com/harvesthq/chosen/issues/3019) | IE9/IE11 closed-dropdown hit-area defect; a supported browser reproduction or IE test environment is needed. | — |
 | [#3009: Incorrect selection when out of focus and then back in focus](https://github.com/harvesthq/chosen/issues/3009) | IE11-only incorrect-selection report; no supported IE11 test environment. | — |
 | [#2976: Z-index issue chosen](https://github.com/harvesthq/chosen/issues/2976) | External page and screenshot are unavailable; no code or reproduction supplied. | — |
-| [#2932: chosen-sprite.png doesn't display](https://github.com/harvesthq/chosen/issues/2932) | Chrome device emulation reload changes the mobile fallback, but no actual device, missing-asset URL, or current-version reproduction is supplied. | — |
 | [#2874: Chosen dropdown navigation issue with JAWS tool.](https://github.com/harvesthq/chosen/issues/2874) | The report is specific to IE 11 and JAWS 18; neither environment is in the maintained browser matrix. | — |
 | [#2836: Chosen dropdown not displaying properly in Internet Explorer](https://github.com/harvesthq/chosen/issues/2836) | Old Internet Explorer screenshot without a current supported-browser reproduction. | — |
-| [#2778: new functionality](https://github.com/harvesthq/chosen/issues/2778) | External examples do not specify the requested behavior or working reproduction. | — |
 | [#2740: Chosen choises a incorrect item on IE](https://github.com/harvesthq/chosen/issues/2740) | Internet Explorer-only selection report; no supported IE test environment. | — |
-| [#1386: Unintentional option selection when using a (Wacom) tablet as input device.](https://github.com/harvesthq/chosen/issues/1386) | Wacom pen/modifier gesture requires that hardware or a reproducible synthetic pointer sequence. | — |
-| [#625: Incorrect focusing in FireFox](https://github.com/harvesthq/chosen/issues/625) | The 2012 Firefox-only double-Tab report needs a current Firefox reproduction. Playwright Firefox downloaded but exited before loading its profile in this local environment; Chrome results cannot settle it. | — |
+| [#1386: Unintentional option selection when using a (Wacom) tablet as input device.](https://github.com/harvesthq/chosen/issues/1386) | Classic adapters select results on mouseup, so the reported gesture is plausible, but the Wacom event sequence is unverified. It needs that hardware or a reproducible synthetic pointer sequence before changing selection behavior. | — |
+| [#625: Incorrect focusing in FireFox](https://github.com/harvesthq/chosen/issues/625) | The 2012 Firefox-only double-Tab report needs a current Firefox reproduction. Playwright Firefox failed to create a profile with both temporary and persistent contexts in this local environment; Chrome results cannot settle it. | — |
 
 ## Duplicate reports
 
