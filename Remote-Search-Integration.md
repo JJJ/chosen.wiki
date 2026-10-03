@@ -52,6 +52,13 @@ field.chosen('destroy');
 
 The [complete guide](https://github.com/JJJ/chosen/blob/master/docs/remote-search.md) includes a status callback, all four edition examples, and the React `useRemoteOptions` hook. The demos use a simulated provider in [`remote-demo.js`](https://github.com/JJJ/chosen/blob/master/docs/docsupport/remote-demo.js); replace it with your endpoint.
 
+For a remote React **single** select, pass `disableSearchThreshold={-1}` to
+`Chosen`. This keeps its search editable before the first result and after an
+empty response. Pass initially selected records to `useRemoteOptions`; the
+[proposed follow-up in PR #218](https://github.com/JJJ/chosen/pull/218) retains
+their attributes while accepting newer labels from remote pages and restores
+the controller correctly under React Strict Mode.
+
 | Edition | Search notification | Refresh results |
 | --- | --- | --- |
 | jQuery | `chosen:search_updated`, `data.search_term` | `$(select).trigger('chosen:updated')` |
