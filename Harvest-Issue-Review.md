@@ -2,15 +2,16 @@
 
 This is the JJJ/chosen fork's public review of the **260 issues open in [Harvest Chosen](https://github.com/harvesthq/chosen/issues) on September 30, 2026**. It records what the fork has fixed, already covers, is still investigating, or has chosen not to pursue. These are our assessments, not changes to Harvest's issue state. The [review method and status definitions](https://github.com/JJJ/chosen/blob/master/triage/README.md) and [machine-readable tracker](https://github.com/JJJ/chosen/blob/master/triage/upstream-issues.json) are in the repository.
 
-The latest blocked-issue review is recorded in [PR #217](https://github.com/JJJ/chosen/pull/217). The first sweep was a desk review. A `fixed-in-fork` entry records a fork change; a `covered-in-fork` entry is an assessment of current behavior. Neither status means that every upstream reproduction has been retested on every browser. A `candidate` is worth investigating, not a promised feature.
+A fresh review of the remaining blocked reports on October 4, 2026 examined their attachments, discussion, current fork behavior, and available browser environments. The matching tracker update is in [PR #219](https://github.com/JJJ/chosen/pull/219); the earlier review is in [PR #217](https://github.com/JJJ/chosen/pull/217). The first sweep was a desk review. A `fixed-in-fork` entry records a fork change; a `covered-in-fork` entry is an assessment of current behavior. Neither status means that every upstream reproduction has been retested on every browser. A `candidate` is worth investigating, not a promised feature.
 
 | Status | Issues |
 | --- | ---: |
 | [Fixed in the fork](#fixed-in-the-fork) | 94 |
-| [Already covered in the fork](#already-covered-in-the-fork) | 78 |
-| [Blocked by missing details or a test environment](#blocked-by-missing-details-or-a-test-environment) | 13 |
+| [Already covered in the fork](#already-covered-in-the-fork) | 80 |
+| [Worth investigating next](#worth-investigating-next) | 1 |
+| [Blocked by missing details or a test environment](#blocked-by-missing-details-or-a-test-environment) | 9 |
 | [Duplicate reports](#duplicate-reports) | 14 |
-| [Support and integration questions](#support-and-integration-questions) | 38 |
+| [Support and integration questions](#support-and-integration-questions) | 39 |
 | [Declined for this fork](#declined-for-this-fork) | 18 |
 | [Invalid or empty reports](#invalid-or-empty-reports) | 5 |
 | **Total** | **260** |
@@ -118,9 +119,11 @@ The latest blocked-issue review is recorded in [PR #217](https://github.com/JJJ/
 
 | Upstream issue | Our assessment | Fork PR |
 | --- | --- | --- |
+| [#3159: Stopped working on mobile devices.](https://github.com/harvesthq/chosen/issues/3159) | The screenshot shows Chosen 1.8.7 leaving both demo selects native in Chrome device emulation. Current jQuery and Prototype demos initialized and selected on iPhone 13 emulation in Chrome and WebKit before and after reload; the original device/browser is unspecified. | — |
 | [#3155: How to Turn the found character into bold instead of underline in chosen-jquery](https://github.com/harvesthq/chosen/issues/3155) | The options guide documents the CSS override for bold search matches, and Sass variables expose the highlight style without changing defaults. | — |
 | [#3154: NPM not in sync](https://github.com/harvesthq/chosen/issues/3154) | The maintained fork publishes current releases as chosen-jjj; it cannot backfill releases under Harvest's npm package. | — |
 | [#3152: Max selection doesn't work](https://github.com/harvesthq/chosen/issues/3152) | Dynamic options respected max_selected_options: 3 and fired chosen:maxselected for a fourth choice. | — |
+| [#3151: multiple dropdown does not work in H5](https://github.com/harvesthq/chosen/issues/3151) | The screenshot shows native selects after an H5 reload. Current jQuery and Prototype multiple-select demos initialized and selected before and after reload in iPhone 13 Chrome and WebKit emulation; the exact H5 webview remains unspecified. | — |
 | [#3144: Menu get truncated if the dropdown at the end of the page](https://github.com/harvesthq/chosen/issues/3144) | Dropup positioning and scroll regression tests already exist. | — |
 | [#3139: Android Chrome - no search bar / placeholder](https://github.com/harvesthq/chosen/issues/3139) | The fork initializes Chosen on mobile user agents and covers touch opening, selection, removal, and retapping. | — |
 | [#3137: Broken focus after upgrading to jQuery 3.6.0](https://github.com/harvesthq/chosen/issues/3137) | Opening results focuses the search input across the maintained jQuery matrix, including jQuery 4. | — |
@@ -197,23 +200,25 @@ The latest blocked-issue review is recorded in [PR #217](https://github.com/JJJ/
 | [#155: Dropdown at the bottom of the page breaks layout](https://github.com/harvesthq/chosen/issues/155) | The fork positions the dropdown upward when needed and keeps closed dropdowns from affecting page layout. | — |
 | [#5: Req: Including non-specified values](https://github.com/harvesthq/chosen/issues/5) | Opt-in create_option appends a new native option, preserving the select as the submitted-value source. | — |
 
+## Worth investigating next
+
+| Upstream issue | Our assessment | Fork PR |
+| --- | --- | --- |
+| [#1386: Unintentional option selection when using a (Wacom) tablet as input device.](https://github.com/harvesthq/chosen/issues/1386) | A bare left-button mouseup on an active result, without a preceding mousedown, selected an option in both current classic adapters. [Upstream WIP PR #1431](https://github.com/harvesthq/chosen/pull/1431) describes this Wacom sequence but notes touch regressions; add a guarded pointer sequence and mobile regression coverage before fixing. | — |
+
 ## Blocked by missing details or a test environment
 
 | Upstream issue | Our assessment | Fork PR |
 | --- | --- | --- |
-| [#3159: Stopped working on mobile devices.](https://github.com/harvesthq/chosen/issues/3159) | Mobile failure report has no reproduction steps or browser details. | — |
-| [#3151: multiple dropdown does not work in H5](https://github.com/harvesthq/chosen/issues/3151) | In current iPhone 13 WebKit emulation, the multiple select rendered before and after reload, opened, and submitted a choice. The report's “H5” environment and failing select fixture remain unspecified, so a device-specific failure cannot be assessed. | — |
-| [#3135: Chrome Update 105.0.5195.102 seems to have broken chosen](https://github.com/harvesthq/chosen/issues/3135) | The Chrome 105 report omits code or steps for the claimed native/Chosen desync; current adapter tests cover value synchronization. | — |
-| [#3099: Drop down size](https://github.com/harvesthq/chosen/issues/3099) | Third-party intranet screenshot only; no runnable case, version, or accessible reproduction. | — |
-| [#3041: v.1.8.7 - border of other chosen list is appearing if we make any chosen dropdown disabled. I am using IE 11 browser.](https://github.com/harvesthq/chosen/issues/3041) | IE11-only visual report; no supported IE11 test environment. | — |
-| [#3019: Dropdown issue in IE](https://github.com/harvesthq/chosen/issues/3019) | IE9/IE11 closed-dropdown hit-area defect; a supported browser reproduction or IE test environment is needed. | — |
-| [#3009: Incorrect selection when out of focus and then back in focus](https://github.com/harvesthq/chosen/issues/3009) | IE11-only incorrect-selection report; no supported IE11 test environment. | — |
-| [#2976: Z-index issue chosen](https://github.com/harvesthq/chosen/issues/2976) | External page and screenshot are unavailable; no code or reproduction supplied. | — |
-| [#2874: Chosen dropdown navigation issue with JAWS tool.](https://github.com/harvesthq/chosen/issues/2874) | The report is specific to IE 11 and JAWS 18; neither environment is in the maintained browser matrix. | — |
-| [#2836: Chosen dropdown not displaying properly in Internet Explorer](https://github.com/harvesthq/chosen/issues/2836) | Old Internet Explorer screenshot without a current supported-browser reproduction. | — |
-| [#2740: Chosen choises a incorrect item on IE](https://github.com/harvesthq/chosen/issues/2740) | Internet Explorer-only selection report; no supported IE test environment. | — |
-| [#1386: Unintentional option selection when using a (Wacom) tablet as input device.](https://github.com/harvesthq/chosen/issues/1386) | Classic adapters select results on mouseup, so the reported gesture is plausible, but the Wacom event sequence is unverified. It needs that hardware or a reproducible synthetic pointer sequence before changing selection behavior. | — |
-| [#625: Incorrect focusing in FireFox](https://github.com/harvesthq/chosen/issues/625) | The 2012 Firefox-only double-Tab report needs a current Firefox reproduction. Playwright Firefox failed to create a profile with both temporary and persistent contexts in this local environment; Chrome results cannot settle it. | — |
+| [#3135: Chrome Update 105.0.5195.102 seems to have broken chosen](https://github.com/harvesthq/chosen/issues/3135) | The Chrome 105 native/Chosen desynchronization report has no fixture or steps. Current adapter tests cover value synchronization, but cannot identify the application-specific failing path. | — |
+| [#3041: v.1.8.7 - border of other chosen list is appearing if we make any chosen dropdown disabled. I am using IE 11 browser.](https://github.com/harvesthq/chosen/issues/3041) | IE11-only border leak when disabling the last of several selects. A commenter suggests hiding the closed .chosen-drop, as in #3019; the linked live example is inaccessible here and the fork has no IE11 test environment. | — |
+| [#3019: Dropdown issue in IE](https://github.com/harvesthq/chosen/issues/3019) | IE9/IE11 closed dropdown reportedly retains a clickable scrollbar area. Comments propose hiding the closed dropdown, with a tab-order caveat. Current CSS clips it, but the legacy IE behavior needs an IE reproduction before changing the shared stylesheet. | — |
+| [#3009: Incorrect selection when out of focus and then back in focus](https://github.com/harvesthq/chosen/issues/3009) | Detailed IE11 scroll-and-select mismatch includes a recording, but no IE11 test environment is available. Current browser tests do not establish the historical selection path. | — |
+| [#2976: Z-index issue chosen](https://github.com/harvesthq/chosen/issues/2976) | The external demo requires authorization and the linked screenshot does not load; no code or reproduction is included in the report. | — |
+| [#2874: Chosen dropdown navigation issue with JAWS tool.](https://github.com/harvesthq/chosen/issues/2874) | JAWS 18 item navigation works in the reporter's Chrome 60 but fails in IE11. Neither IE11 nor JAWS 18 is available in the fork test matrix; current ARIA coverage cannot settle this pairing. | — |
+| [#2836: Chosen dropdown not displaying properly in Internet Explorer](https://github.com/harvesthq/chosen/issues/2836) | The reporter says dynamically generated Chosen markup is broken in IE11 and that a later upstream version still failed. Screenshots alone do not isolate the cause; no IE11 test environment is available. | — |
+| [#2740: Chosen choises a incorrect item on IE](https://github.com/harvesthq/chosen/issues/2740) | The GIF shows an incorrect result chosen after scrolling a long list in Internet Explorer. Its exact event sequence and IE runtime are unavailable; #3009 is similar but not proven identical. | — |
+| [#625: Incorrect focusing in FireFox](https://github.com/harvesthq/chosen/issues/625) | The report and later comments describe Firefox double-Tab/focus behavior with a scrolled dropdown; later fiddles differ from the original case. Local Playwright Firefox fails before profile creation and no installed Firefox is available, so current Chrome results cannot settle it. | — |
 
 ## Duplicate reports
 
@@ -249,6 +254,7 @@ The latest blocked-issue review is recorded in [PR #217](https://github.com/JJJ/
 | [#3109: I made the youtube tutorial but it is not work](https://github.com/harvesthq/chosen/issues/3109) | Initialization help for a third-party tutorial without a reproducible Chosen defect. | — |
 | [#3104: I am getting required result but i am getting and an exception in my console and which is i am given below](https://github.com/harvesthq/chosen/issues/3104) | The shown React handler passes non-event values to jQuery.trigger; integration code causes the exception. | — |
 | [#3103: Get selected items count](https://github.com/harvesthq/chosen/issues/3103) | Read selected options or values from the native select; count and validation are application logic. | — |
+| [#3099: Drop down size](https://github.com/harvesthq/chosen/issues/3099) | The attached Word document shows a WordPress Connections directory page with a very narrow control and widespread layout styling problems. No Chosen version, isolated markup, or reproducible library defect is supplied; this needs integration/CSS diagnosis. | — |
 | [#3095: Hi, i m using chosen multi select plugin in my project. it is working fine with adding new records in database table. but i m struggling with retrieving the records while i do edit. In my database table multi select values inserting with comma separator(eg: 2,3,4,). help assist me sort this issue](https://github.com/harvesthq/chosen/issues/3095) | Database serialization and edit-form hydration belong to the application; no Chosen defect stated. | — |
 | [#3093: How to stopPropagation on click open select chosen ?](https://github.com/harvesthq/chosen/issues/3093) | Event propagation in the surrounding application container is an integration question. | — |
 | [#3088: How to change chosen textbox background color](https://github.com/harvesthq/chosen/issues/3088) | Textbox background color is an application CSS customization. | — |
