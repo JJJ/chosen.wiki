@@ -2,6 +2,8 @@
 
 Chosen turns long native select boxes into searchable, keyboard-friendly controls. This repository is the maintained continuation of [Harvest Chosen](https://github.com/harvesthq/chosen), with jQuery and Prototype adapters and the original form-control contract intact.
 
+The [Harvest issue review](Harvest-Issue-Review) has no remaining candidates from its 260-issue snapshot; three reports await missing details or a test environment.
+
 ![A native select beside its enhanced Chosen control](images/chosen-overview-light.png)
 
 ## Start here
