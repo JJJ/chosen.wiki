@@ -55,7 +55,7 @@ The [complete guide](https://github.com/JJJ/chosen/blob/master/docs/remote-searc
 For a remote React **single** select, pass `disableSearchThreshold={-1}` to
 `Chosen`. This keeps its search editable before the first result and after an
 empty response. Pass initially selected records to `useRemoteOptions`; the
-[proposed follow-up in PR #218](https://github.com/JJJ/chosen/pull/218) retains
+[follow-up in PR #218](https://github.com/JJJ/chosen/pull/218) retains
 their attributes while accepting newer labels from remote pages and restores
 the controller correctly under React Strict Mode.
 
