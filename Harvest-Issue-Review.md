@@ -205,7 +205,7 @@ A fresh review of the remaining blocked reports on October 4, 2026 examined thei
 
 | Upstream issue | Our assessment | Fork PR |
 | --- | --- | --- |
-| [#1386: Unintentional option selection when using a (Wacom) tablet as input device.](https://github.com/harvesthq/chosen/issues/1386) | A bare left-button mouseup on an active result, without a preceding mousedown, selected an option in both current classic adapters. [Upstream WIP PR #1431](https://github.com/harvesthq/chosen/pull/1431) describes this Wacom sequence but notes touch regressions; add a guarded pointer sequence and mobile regression coverage before fixing. | — |
+| [#1386: Unintentional option selection when using a (Wacom) tablet as input device.](https://github.com/harvesthq/chosen/issues/1386) | A bare left-button mouseup on an active result selected an option in both classic adapters. PR #223 guards real pointer releases, with browser regressions for ordinary click and press-and-drag selection plus passing iPad/iPhone WebKit touch checks. [Upstream WIP PR #1431](https://github.com/harvesthq/chosen/pull/1431) broke drag selection. Pending review and merge. | [#223](https://github.com/JJJ/chosen/pull/223) |
 
 ## Blocked by missing details or a test environment
 
