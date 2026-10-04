@@ -2,13 +2,13 @@
 
 This is the JJJ/chosen fork's public review of the **260 issues open in [Harvest Chosen](https://github.com/harvesthq/chosen/issues) on September 30, 2026**. It records what the fork has fixed, already covers, is still investigating, or has chosen not to pursue. These are our assessments, not changes to Harvest's issue state. The [review method and status definitions](https://github.com/JJJ/chosen/blob/master/triage/README.md) and [machine-readable tracker](https://github.com/JJJ/chosen/blob/master/triage/upstream-issues.json) are in the repository.
 
-A fresh review of the remaining blocked reports on October 4, 2026 examined their attachments, discussion, current fork behavior, and available browser environments. Follow-up work reproduced the Firefox Tab defect in Docker and checked modern accessibility semantics in Chromium and Firefox; [PR #220](https://github.com/JJJ/chosen/pull/220) remains open, and the separate contrast fix in [PR #221](https://github.com/JJJ/chosen/pull/221) has merged. The matching tracker update is in [PR #219](https://github.com/JJJ/chosen/pull/219); the earlier review is in [PR #217](https://github.com/JJJ/chosen/pull/217). The first sweep was a desk review. A `fixed-in-fork` entry records a fork change; a `covered-in-fork` entry is an assessment of current behavior. Neither status means that every upstream reproduction has been retested on every browser. A `candidate` is worth investigating, not a promised feature.
+A fresh review of the remaining blocked reports on October 4, 2026 examined their attachments, discussion, current fork behavior, and available browser environments. Follow-up work reproduced the Firefox Tab defect in Docker and checked modern accessibility semantics in Chromium and Firefox; [PR #220](https://github.com/JJJ/chosen/pull/220) fixed the Tab defect, and the separate contrast fix in [PR #221](https://github.com/JJJ/chosen/pull/221) has also merged. The matching tracker update is in [PR #219](https://github.com/JJJ/chosen/pull/219); the earlier review is in [PR #217](https://github.com/JJJ/chosen/pull/217). The first sweep was a desk review. A `fixed-in-fork` entry records a fork change; a `covered-in-fork` entry is an assessment of current behavior. Neither status means that every upstream reproduction has been retested on every browser. A `candidate` is worth investigating, not a promised feature.
 
 | Status | Issues |
 | --- | ---: |
-| [Fixed in the fork](#fixed-in-the-fork) | 94 |
+| [Fixed in the fork](#fixed-in-the-fork) | 95 |
 | [Already covered in the fork](#already-covered-in-the-fork) | 80 |
-| [Worth investigating next](#worth-investigating-next) | 2 |
+| [Worth investigating next](#worth-investigating-next) | 1 |
 | [Blocked by missing details or a test environment](#blocked-by-missing-details-or-a-test-environment) | 3 |
 | [Duplicate reports](#duplicate-reports) | 14 |
 | [Support and integration questions](#support-and-integration-questions) | 39 |
@@ -105,6 +105,7 @@ A fresh review of the remaining blocked reports on October 4, 2026 examined thei
 | [#949: Prevent option selection on right click.](https://github.com/harvesthq/chosen/issues/949) | Secondary-button result presses were already ignored in classic Chosen. A secondary-button press no longer opens a closed control in any of the four editions. | [#201](https://github.com/JJJ/chosen/pull/201) |
 | [#943: More flexible no_results_text](https://github.com/harvesthq/chosen/issues/943) | Opt-in no_results_template places an escaped search term at {search} across all four editions. | [#192](https://github.com/JJJ/chosen/pull/192) |
 | [#652: Chosen does not work with autofocus attribute](https://github.com/harvesthq/chosen/issues/652) | Initializing Chosen on a focused select transfers focus to the generated control without opening the dropdown, preserving native autofocus behavior. | [#120](https://github.com/JJJ/chosen/pull/120) |
+| [#625: Incorrect focusing in FireFox](https://github.com/harvesthq/chosen/issues/625) | Firefox 155 in Docker reproduced the scrolled single-select Tab trap in both classic adapters. The fix keeps the scrollable results list out of the Tab sequence, selects the highlighted option, and moves focus to the next or previous field, with Chrome and Firefox browser regression coverage. | [#220](https://github.com/JJJ/chosen/pull/220) |
 | [#572: Request: Option to style multiple-select items by optgroup](https://github.com/harvesthq/chosen/issues/572) | Opt-in inherit_optgroup_classes copies source optgroup classes to selected multiple-choice chips across all four editions. | [#193](https://github.com/JJJ/chosen/pull/193) |
 | [#536: support chars with accents](https://github.com/harvesthq/chosen/issues/536) | Accent-insensitive matching and highlighting are covered in both adapters, with normalize_search_text available for custom normalization. | — |
 | [#515: html5 required attribute support?](https://github.com/harvesthq/chosen/issues/515) | Required selects remain the native validation source. When invalid, the select temporarily aligns with the visible control so the browser message appears beside it, then restores its styles after a valid choice, form reset, or teardown. | [#206](https://github.com/JJJ/chosen/pull/206) |
@@ -205,7 +206,6 @@ A fresh review of the remaining blocked reports on October 4, 2026 examined thei
 | Upstream issue | Our assessment | Fork PR |
 | --- | --- | --- |
 | [#1386: Unintentional option selection when using a (Wacom) tablet as input device.](https://github.com/harvesthq/chosen/issues/1386) | A bare left-button mouseup on an active result, without a preceding mousedown, selected an option in both current classic adapters. [Upstream WIP PR #1431](https://github.com/harvesthq/chosen/pull/1431) describes this Wacom sequence but notes touch regressions; add a guarded pointer sequence and mobile regression coverage before fixing. | — |
-| [#625: Incorrect focusing in FireFox](https://github.com/harvesthq/chosen/issues/625) | Firefox 155 in Docker reproduced the scrolled single-select Tab trap in both classic adapters. JJJ/chosen#220 fixes the Tab and Shift+Tab sequence with Chrome and Firefox browser regression coverage; classify as fixed-in-fork after merge. | [#220](https://github.com/JJJ/chosen/pull/220) |
 
 ## Blocked by missing details or a test environment
 
