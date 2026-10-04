@@ -78,6 +78,12 @@ $("#project-members")
 $("#project-members").chosen("destroy");
 ```
 
+## Upgrade from Chosen 3.x to 4.0
+
+Chosen 4.0.0 is available on npm and in the [GitHub release](https://github.com/JJJ/chosen/releases/tag/4.0.0). Existing jQuery and Prototype initializers still use the original select for form values and events.
+
+Review the [4.0 migration guide](https://github.com/JJJ/chosen/blob/4.0.0/docs/migration-4.md) before upgrading if your application styles or inspects generated markup. Search inputs now default to `type="search"` (use `search_input_type: "text"` for the old markup), and generated accessibility attributes and result labels have changed.
+
 ## Upgrade from Harvest Chosen
 
 The maintained npm package is named `chosen-jjj`; it does not replace the abandoned `chosen-js` package in place.
