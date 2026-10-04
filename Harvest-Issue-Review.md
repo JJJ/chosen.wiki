@@ -6,9 +6,9 @@ A fresh review of the remaining blocked reports on October 4, 2026 examined thei
 
 | Status | Issues |
 | --- | ---: |
-| [Fixed in the fork](#fixed-in-the-fork) | 95 |
+| [Fixed in the fork](#fixed-in-the-fork) | 96 |
 | [Already covered in the fork](#already-covered-in-the-fork) | 80 |
-| [Worth investigating next](#worth-investigating-next) | 1 |
+| [Worth investigating next](#worth-investigating-next) | 0 |
 | [Blocked by missing details or a test environment](#blocked-by-missing-details-or-a-test-environment) | 3 |
 | [Duplicate reports](#duplicate-reports) | 14 |
 | [Support and integration questions](#support-and-integration-questions) | 39 |
@@ -97,6 +97,7 @@ A fresh review of the remaining blocked reports on October 4, 2026 examined thei
 | [#1582: Please expose AbstractChosen.browser_is_supported()](https://github.com/harvesthq/chosen/issues/1582) | Both adapters now expose browser_is_supported before initialization. | — |
 | [#1526: Chosen stealing focus.](https://github.com/harvesthq/chosen/issues/1526) | Result selection no longer refocuses Chosen after a change handler moves focus to another field. | [#119](https://github.com/JJJ/chosen/pull/119) |
 | [#1451: Chosen outline color on focus doesn't match browser default](https://github.com/harvesthq/chosen/issues/1451) | Focused single and multiple controls use the browser's native outline, with Sass variables for customization. | — |
+| [#1386: Unintentional option selection when using a (Wacom) tablet as input device.](https://github.com/harvesthq/chosen/issues/1386) | A bare left-button mouseup on an active result no longer selects an option without a preceding press inside Chosen. Browser regressions preserve ordinary click and press-and-drag selection, and iPad/iPhone WebKit touch checks pass. The original Wacom hardware gesture remains untested. | [#223](https://github.com/JJJ/chosen/pull/223) |
 | [#1380: [in progress] Make version that doesn't rely on JS library](https://github.com/harvesthq/chosen/issues/1380) | The dependency-free vanilla adapter enhances the native select while keeping form values and events authoritative; React and vanilla demo pages now show the classic feature sections. | [#189](https://github.com/JJJ/chosen/pull/189) |
 | [#1076: Specifying empty placeholder text](https://github.com/harvesthq/chosen/issues/1076) | An explicitly empty data, native, or configured placeholder now remains empty; both adapters have regression specs. | [#162](https://github.com/JJJ/chosen/pull/162) |
 | [#1011: Callback functions for no_results and no_results_clear](https://github.com/harvesthq/chosen/issues/1011) | No-results show and clear lifecycle notifications now expose the active query and message node across adapters. | [#190](https://github.com/JJJ/chosen/pull/190) |
@@ -203,9 +204,7 @@ A fresh review of the remaining blocked reports on October 4, 2026 examined thei
 
 ## Worth investigating next
 
-| Upstream issue | Our assessment | Fork PR |
-| --- | --- | --- |
-| [#1386: Unintentional option selection when using a (Wacom) tablet as input device.](https://github.com/harvesthq/chosen/issues/1386) | A bare left-button mouseup on an active result selected an option in both classic adapters. PR #223 guards real pointer releases, with browser regressions for ordinary click and press-and-drag selection plus passing iPad/iPhone WebKit touch checks. [Upstream WIP PR #1431](https://github.com/harvesthq/chosen/pull/1431) broke drag selection. Pending review and merge. | [#223](https://github.com/JJJ/chosen/pull/223) |
+No reviewed candidates remain.
 
 ## Blocked by missing details or a test environment
 
