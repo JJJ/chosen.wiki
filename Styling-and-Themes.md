@@ -40,6 +40,10 @@ choice, focus, icon, and density settings. Tailwind integrations can map those
 properties to theme tokens in a components layer; Chosen does not need
 Tailwind at runtime.
 
+The classic light-theme highlight defaults to `#3672d2` with white result text
+after [PR #221](https://github.com/JJJ/chosen/pull/221). Check text contrast
+when replacing either highlight color in an application theme.
+
 ## Tailwind and scoped themes
 
 Load `chosen.css` and define the desired tokens in your Tailwind components

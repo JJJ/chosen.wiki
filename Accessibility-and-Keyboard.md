@@ -24,7 +24,7 @@ Set the option explicitly to make them behave alike.
 
 | Key | Behavior |
 | --- | --- |
-| Tab / Shift+Tab | Move into or away from the control |
+| Tab / Shift+Tab | Move into or away from the control; in an open single select, Tab chooses the highlighted result and continues to the next field |
 | Enter | Open a focused closed dropdown or choose the highlighted result |
 | Escape | Close the dropdown without escaping to an ancestor control |
 | Up / Down | Move through available results; Up from the first result closes a list with a selection |
@@ -40,6 +40,8 @@ opens the dropdown and starts filtering immediately. With
 `multiselect_allow_tab_to_select: true`, Tab selects a
 highlighted multiple-select result. With `deselect_selected_results: true`,
 Enter on an enabled selected result removes it.
+The classic jQuery and Prototype result list is not a separate Tab stop. Its
+scrolled single-select Tab behavior is covered by [PR #220](https://github.com/JJJ/chosen/pull/220).
 
 When a search field contains text, editing keys keep their native text-field behavior.
 These single-select shortcuts work in the jQuery, Prototype, Vanilla, and React editions.

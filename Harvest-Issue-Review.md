@@ -2,17 +2,17 @@
 
 This is the JJJ/chosen fork's public review of the **260 issues open in [Harvest Chosen](https://github.com/harvesthq/chosen/issues) on September 30, 2026**. It records what the fork has fixed, already covers, is still investigating, or has chosen not to pursue. These are our assessments, not changes to Harvest's issue state. The [review method and status definitions](https://github.com/JJJ/chosen/blob/master/triage/README.md) and [machine-readable tracker](https://github.com/JJJ/chosen/blob/master/triage/upstream-issues.json) are in the repository.
 
-A fresh review of the remaining blocked reports on October 4, 2026 examined their attachments, discussion, current fork behavior, and available browser environments. The matching tracker update is in [PR #219](https://github.com/JJJ/chosen/pull/219); the earlier review is in [PR #217](https://github.com/JJJ/chosen/pull/217). The first sweep was a desk review. A `fixed-in-fork` entry records a fork change; a `covered-in-fork` entry is an assessment of current behavior. Neither status means that every upstream reproduction has been retested on every browser. A `candidate` is worth investigating, not a promised feature.
+A fresh review of the remaining blocked reports on October 4, 2026 examined their attachments, discussion, current fork behavior, and available browser environments. Follow-up work reproduced the Firefox Tab defect in Docker and checked modern accessibility semantics in Chromium and Firefox; [PR #220](https://github.com/JJJ/chosen/pull/220) and [PR #221](https://github.com/JJJ/chosen/pull/221) are open. The matching tracker update is in [PR #219](https://github.com/JJJ/chosen/pull/219); the earlier review is in [PR #217](https://github.com/JJJ/chosen/pull/217). The first sweep was a desk review. A `fixed-in-fork` entry records a fork change; a `covered-in-fork` entry is an assessment of current behavior. Neither status means that every upstream reproduction has been retested on every browser. A `candidate` is worth investigating, not a promised feature.
 
 | Status | Issues |
 | --- | ---: |
 | [Fixed in the fork](#fixed-in-the-fork) | 94 |
 | [Already covered in the fork](#already-covered-in-the-fork) | 80 |
-| [Worth investigating next](#worth-investigating-next) | 1 |
-| [Blocked by missing details or a test environment](#blocked-by-missing-details-or-a-test-environment) | 9 |
+| [Worth investigating next](#worth-investigating-next) | 2 |
+| [Blocked by missing details or a test environment](#blocked-by-missing-details-or-a-test-environment) | 3 |
 | [Duplicate reports](#duplicate-reports) | 14 |
 | [Support and integration questions](#support-and-integration-questions) | 39 |
-| [Declined for this fork](#declined-for-this-fork) | 18 |
+| [Declined for this fork](#declined-for-this-fork) | 23 |
 | [Invalid or empty reports](#invalid-or-empty-reports) | 5 |
 | **Total** | **260** |
 
@@ -205,20 +205,15 @@ A fresh review of the remaining blocked reports on October 4, 2026 examined thei
 | Upstream issue | Our assessment | Fork PR |
 | --- | --- | --- |
 | [#1386: Unintentional option selection when using a (Wacom) tablet as input device.](https://github.com/harvesthq/chosen/issues/1386) | A bare left-button mouseup on an active result, without a preceding mousedown, selected an option in both current classic adapters. [Upstream WIP PR #1431](https://github.com/harvesthq/chosen/pull/1431) describes this Wacom sequence but notes touch regressions; add a guarded pointer sequence and mobile regression coverage before fixing. | — |
+| [#625: Incorrect focusing in FireFox](https://github.com/harvesthq/chosen/issues/625) | Firefox 155 in Docker reproduced the scrolled single-select Tab trap in both classic adapters. PR #220 fixes the Tab and Shift+Tab sequence with browser and mobile coverage; classify as fixed-in-fork after merge. | [#220](https://github.com/JJJ/chosen/pull/220) |
 
 ## Blocked by missing details or a test environment
 
 | Upstream issue | Our assessment | Fork PR |
 | --- | --- | --- |
-| [#3135: Chrome Update 105.0.5195.102 seems to have broken chosen](https://github.com/harvesthq/chosen/issues/3135) | The Chrome 105 native/Chosen desynchronization report has no fixture or steps. Current adapter tests cover value synchronization, but cannot identify the application-specific failing path. | — |
-| [#3041: v.1.8.7 - border of other chosen list is appearing if we make any chosen dropdown disabled. I am using IE 11 browser.](https://github.com/harvesthq/chosen/issues/3041) | IE11-only border leak when disabling the last of several selects. A commenter suggests hiding the closed .chosen-drop, as in #3019; the linked live example is inaccessible here and the fork has no IE11 test environment. | — |
-| [#3019: Dropdown issue in IE](https://github.com/harvesthq/chosen/issues/3019) | IE9/IE11 closed dropdown reportedly retains a clickable scrollbar area. Comments propose hiding the closed dropdown, with a tab-order caveat. Current CSS clips it, but the legacy IE behavior needs an IE reproduction before changing the shared stylesheet. | — |
-| [#3009: Incorrect selection when out of focus and then back in focus](https://github.com/harvesthq/chosen/issues/3009) | Detailed IE11 scroll-and-select mismatch includes a recording, but no IE11 test environment is available. Current browser tests do not establish the historical selection path. | — |
-| [#2976: Z-index issue chosen](https://github.com/harvesthq/chosen/issues/2976) | The external demo requires authorization and the linked screenshot does not load; no code or reproduction is included in the report. | — |
-| [#2874: Chosen dropdown navigation issue with JAWS tool.](https://github.com/harvesthq/chosen/issues/2874) | JAWS 18 item navigation works in the reporter's Chrome 60 but fails in IE11. Neither IE11 nor JAWS 18 is available in the fork test matrix; current ARIA coverage cannot settle this pairing. | — |
-| [#2836: Chosen dropdown not displaying properly in Internet Explorer](https://github.com/harvesthq/chosen/issues/2836) | The reporter says dynamically generated Chosen markup is broken in IE11 and that a later upstream version still failed. Screenshots alone do not isolate the cause; no IE11 test environment is available. | — |
-| [#2740: Chosen choises a incorrect item on IE](https://github.com/harvesthq/chosen/issues/2740) | The GIF shows an incorrect result chosen after scrolling a long list in Internet Explorer. Its exact event sequence and IE runtime are unavailable; #3009 is similar but not proven identical. | — |
-| [#625: Incorrect focusing in FireFox](https://github.com/harvesthq/chosen/issues/625) | The report and later comments describe Firefox double-Tab/focus behavior with a scrolled dropdown; later fiddles differ from the original case. Local Playwright Firefox fails before profile creation and no installed Firefox is available, so current Chrome results cannot settle it. | — |
+| [#3135: Chrome Update 105.0.5195.102 seems to have broken chosen](https://github.com/harvesthq/chosen/issues/3135) | The Chrome 105 native/Chosen desynchronization report has no fixture or steps. Current adapter tests cover value synchronization, but cannot identify the application-specific failing path. Parked until a reproducible case is supplied. | — |
+| [#2976: Z-index issue chosen](https://github.com/harvesthq/chosen/issues/2976) | The external demo requires authorization and the linked screenshot does not load; no code or reproduction is included. Parked until an accessible failing case is supplied. | — |
+| [#2874: Chosen dropdown navigation issue with JAWS tool.](https://github.com/harvesthq/chosen/issues/2874) | JAWS 18 item navigation failed only in the reporter’s IE11 pairing. Modern Chromium and Firefox expose a named combobox, listbox, options, active descendant, and result count, and PR #221 fixes a separate contrast defect. Neither axe nor an accessibility-tree inspection replaces a screen reader test; the original JAWS/IE11 behavior remains unverified. | — |
 
 ## Duplicate reports
 
@@ -289,13 +284,18 @@ A fresh review of the remaining blocked reports on October 4, 2026 examined thei
 | --- | --- | --- |
 | [#3061: Behaviour with duplicate options](https://github.com/harvesthq/chosen/issues/3061) | Treating separate native option elements with equal values as one selection would change select semantics. | — |
 | [#3045: Retinafy Github/Harvest badges on the public site](https://github.com/harvesthq/chosen/issues/3045) | Retina asset for the old Harvest badge is obsolete for this fork site. | — |
+| [#3041: v.1.8.7 - border of other chosen list is appearing if we make any chosen dropdown disabled. I am using IE 11 browser.](https://github.com/harvesthq/chosen/issues/3041) | IE11-only border leak when disabling the last select. A commenter suggests hiding the closed .chosen-drop, but the linked example is inaccessible and no IE11 runtime is available. No IE-only change is planned without a modern-browser reproduction. | — |
 | [#3040: The chosen v1.8.7 release zip file is just the source code, not the compiled javascript code](https://github.com/harvesthq/chosen/issues/3040) | This concerns the historical Harvest 1.8.7 source archive, not the fork package or release process. | — |
+| [#3019: Dropdown issue in IE](https://github.com/harvesthq/chosen/issues/3019) | IE9/IE11 closed dropdown reportedly retains a clickable scrollbar area. A display:none workaround has a tab-order caveat; current CSS clips the dropdown. No IE-only change is planned without a modern-browser reproduction. | — |
+| [#3009: Incorrect selection when out of focus and then back in focus](https://github.com/harvesthq/chosen/issues/3009) | The IE11 scroll-and-select mismatch includes a recording, but no IE11 runtime is available. No IE-only selection change is planned without a modern-browser reproduction. | — |
 | [#2956: Two Values in only Chosen](https://github.com/harvesthq/chosen/issues/2956) | Two linked category/product values in one select are application data and form logic. | — |
 | [#2934: Reposition search-choice](https://github.com/harvesthq/chosen/issues/2934) | Moving selected chips outside the control changes established markup for a layout preference; use scoped CSS or a separate component. | — |
 | [#2933: Embed and test css for bootstrap3](https://github.com/harvesthq/chosen/issues/2933) | Bundling Bootstrap 3-specific appearance rules would couple the default stylesheet to an obsolete framework. | — |
 | [#2855: Provide Checkbox for selecting multiple items in one event](https://github.com/harvesthq/chosen/issues/2855) | Checkboxes inside option rows add a second control model and conflict with the existing combobox/listbox interaction. | — |
+| [#2836: Chosen dropdown not displaying properly in Internet Explorer](https://github.com/harvesthq/chosen/issues/2836) | The reporter shows dynamically generated Chosen markup broken in IE11. Screenshots do not isolate the cause, and no IE11 runtime is available. No IE-only change is planned without a modern-browser reproduction. | — |
 | [#2794: Additional browser_is_supported checks for uncaught mobile devices](https://github.com/harvesthq/chosen/issues/2794) | The maintained fork intentionally supports touch controls on mobile rather than blocking broad device user agents. Current iPad WebKit selection, removal, search, and retap tests pass in both adapters. | — |
 | [#2793: problem with multi-column div in Chrome](https://github.com/harvesthq/chosen/issues/2793) | Reported Chrome multi-column absolute-positioning behavior was referred to the browser by upstream maintainers. | — |
+| [#2740: Chosen choises a incorrect item on IE](https://github.com/harvesthq/chosen/issues/2740) | The GIF shows an incorrect result after scrolling in Internet Explorer; #3009 is similar but not proven identical. No IE-only selection change is planned without a modern-browser reproduction. | — |
 | [#2724: Input line-height is not correct in IE8](https://github.com/harvesthq/chosen/issues/2724) | IE8-specific line-height change is outside this fork’s supported browser matrix. | — |
 | [#2685: Autoselect first value](https://github.com/harvesthq/chosen/issues/2685) | Selecting an uncommitted first search result on blur risks changing submitted values unexpectedly. | — |
 | [#2665: Is it possible to remove a lot of selection keeping backspace pressed?](https://github.com/harvesthq/chosen/issues/2665) | Repeated Backspace deletion risks removing multiple choices accidentally; single_backstroke_delete covers deliberate one-key removal. | — |
